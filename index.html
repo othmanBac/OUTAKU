@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>outaku + gamers</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;800&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1a1030;
+    --dusk: #2d1b4e;
+    --blush: #ffb3c7;
+    --lilac: #c4b2ff;
+    --gold: #ffd591;
+    --cream: #fff3e6;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    color: var(--cream);
+    font-family: "Nunito", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, #5b2f7a55, transparent 60%),
+      radial-gradient(900px 600px at -10% 40%, #ff7fa540, transparent 60%),
+      linear-gradient(180deg, var(--night), var(--dusk) 60%, #3a1f4d);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Nunito", system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  .serif { font-family: "Fraunces", Georgia, serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.4rem; }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .45; z-index: 0; pointer-events: none; }
+  .orb.a { width: 38vw; height: 38vw; background: #ff8fab; top: -8vw; left: -8vw; }
+  .orb.b { width: 34vw; height: 34vw; background: #8f7bff; bottom: 5vh; right: -8vw; }
+  .orb.c { width: 22vw; height: 22vw; background: #ffd591; top: 45vh; left: 40vw; opacity: .25; }
+  @media (prefers-reduced-motion: no-preference) {
+    .orb { animation: float 16s ease-in-out infinite alternate; }
+    @keyframes float { to { transform: translate(3vw, -4vh) scale(1.08); } }
+  }
+
+  .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .sky i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--cream); opacity: .7; box-shadow: 0 0 8px var(--blush); }
+  .sky i:nth-child(3n) { background: var(--blush); }
+  .sky i:nth-child(4n) { background: var(--lilac); width: 3px; height: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sky i { animation: drift 14s linear infinite; }
+    .sky i:nth-child(odd) { animation-duration: 20s; }
+    @keyframes drift {
+      from { transform: translate(0, 0); opacity: 0; }
+      15%, 85% { opacity: .8; }
+      to { transform: translate(-40px, -120vh); opacity: 0; }
+    }
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; padding: 1.4rem 0; }
+  .mark { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.25rem; text-decoration: none; color: var(--cream); }
+  .mark b { color: var(--blush); font-style: normal; }
+  .head-right { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  nav a { margin-left: 1.2rem; text-decoration: none; color: var(--lilac); font-weight: 600; }
+  nav a:hover { color: var(--gold); }
+  html[dir="rtl"] nav a { margin-left: 0; margin-right: 1.2rem; }
+  .langs { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .langs button { font: inherit; font-size: .8rem; font-weight: 800; padding: .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--lilac); background: transparent; color: var(--lilac); cursor: pointer; }
+  .langs button:hover { border-color: var(--gold); color: var(--gold); }
+  .langs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--night); }
+
+  .hero { position: relative; min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 4rem 0 5rem; }
+  .hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; height: 9%; background: #0d0718; z-index: 0; }
+  .hero::before { top: 0; } .hero::after { bottom: 0; }
+  .hero .inner { position: relative; z-index: 1; }
+  .kicker { color: var(--gold); font-weight: 800; font-size: .95rem; letter-spacing: .02em; margin: 0 0 1rem; }
+  .hero h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-style: italic;
+    font-size: clamp(3rem, 11vw, 8rem); line-height: .95; margin: 0 0 1.4rem;
+    background: linear-gradient(100deg, var(--blush), var(--cream) 45%, var(--lilac));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 30px #ff7fa555) drop-shadow(0 0 60px #c4b2ff44);
+  }
+  .hero h1 .plus { font-style: normal; color: var(--gold); -webkit-text-fill-color: var(--gold); }
+  .hero p { max-width: 34ch; margin: 0 auto 2.2rem; font-size: 1.2rem; color: #f3dfe9; }
+  .btn { display: inline-block; padding: .9rem 1.8rem; border-radius: 999px; background: linear-gradient(120deg, var(--blush), var(--gold)); color: var(--night); text-decoration: none; font-weight: 800; box-shadow: 0 10px 30px #ffb3c755; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px #ffd59166; }
+
+  .reel { padding: 3.5rem 0 1rem; }
+  .reel-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+  .reel-head h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0; }
+  .reel-head p { margin: 0; color: var(--lilac); }
+  .posters { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .poster { position: relative; min-height: 300px; border-radius: 22px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--art); box-shadow: 0 18px 40px #0d071866; border: 1px solid #ffffff22; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .poster::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, #ffffff40, transparent 45%); }
+  .poster::after { content: ""; position: absolute; left: 50%; bottom: -35%; width: 150%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #ffffff2e, transparent 60%); pointer-events: none; }
+  .poster:hover { transform: translateY(-8px); box-shadow: 0 26px 55px #0d071888, 0 0 40px #ffb3c733; }
+  .poster .tag { position: absolute; top: 1rem; left: 1rem; font-size: .8rem; font-weight: 800; background: #0d071880; padding: .2rem .7rem; border-radius: 999px; z-index: 1; }
+  html[dir="rtl"] .poster .tag { left: auto; right: 1rem; }
+  .poster h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.45rem; line-height: 1.15; margin: 0 0 .4rem; color: #fff8f0; position: relative; }
+  .poster p { margin: 0; font-size: .95rem; color: #fff1f6; position: relative; }
+  .p-anime  { --art: linear-gradient(160deg, #ff8fab, #7b3fbf 60%, #1a1030); }
+  .p-manhwa { --art: linear-gradient(160deg, #ffd591, #ff7fa5 55%, #4b1f6b); }
+  .p-steam  { --art: linear-gradient(160deg, #7ad7f0, #6b5bd6 55%, #1a1030); }
+
+  .quiz { padding: 3.5rem 0 1rem; }
+  .qbox { max-width: 680px; margin: 0 auto; text-align: center; padding: 2rem 1.6rem; border-radius: 26px; background: #ffffff0d; backdrop-filter: blur(10px); border: 1.5px solid #c4b2ff55; box-shadow: 0 20px 60px #0d071866; }
+  .qbox .count { color: var(--lilac); font-weight: 800; margin: 0 0 .3rem; }
+  .qbox h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; line-height: 1.3; margin: 0 0 1.2rem; }
+  html[dir="rtl"] .qbox h3 { font-family: "Noto Sans Arabic", sans-serif; }
+  .qbox p { color: #f3dfe9; }
+  .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; font-weight: 800; margin-bottom: 1rem; color: var(--lilac); font-size: .95rem; }
+  .bar { height: 8px; border-radius: 999px; background: #ffffff22; overflow: hidden; margin: 0 0 1.2rem; }
+  .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--blush), var(--gold)); transition: width .1s linear; }
+  .opts { display: grid; gap: .7rem; }
+  .opts button { font: inherit; font-weight: 700; padding: .8rem 1rem; border-radius: 999px; border: 1.5px solid var(--lilac); background: #0d071866; color: var(--cream); cursor: pointer; transition: transform .2s, border-color .2s; }
+  .opts button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); }
+  .opts button.ok { background: var(--gold); color: var(--night); border-color: var(--gold); }
+  .opts button.no { background: var(--blush); color: var(--night); border-color: var(--blush); }
+  .opts button:disabled { cursor: default; }
+  .fb { min-height: 1.6em; margin: 1rem 0 .6rem; font-weight: 800; color: var(--gold); }
+  .qbox .next { font: inherit; font-weight: 800; padding: .7rem 1.5rem; border: 0; border-radius: 999px; background: linear-gradient(120deg, var(--blush), var(--gold)); color: var(--night); cursor: pointer; margin-top: .8rem; }
+
+  .ticket { margin: 4.5rem auto 3rem; max-width: 620px; text-align: center; padding: 2.4rem 2rem; border-radius: 26px; background: #ffffff0d; backdrop-filter: blur(10px); border: 1.5px dashed var(--gold); box-shadow: 0 20px 60px #0d071866; }
+  .ticket h2 { font-family: "Fraunces", Georgia, serif; font-size: 2rem; margin: 0 0 .5rem; }
+  .ticket p { margin: 0 0 1.4rem; color: #f3dfe9; }
+  form.signup { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+  form.signup input { flex: 1 1 240px; padding: .9rem 1.1rem; font: inherit; color: var(--cream); background: #0d071866; border: 1.5px solid var(--lilac); border-radius: 999px; }
+  form.signup input::placeholder { color: var(--lilac); opacity: .8; }
+  form.signup button { padding: .9rem 1.6rem; font: inherit; font-weight: 800; border: 0; border-radius: 999px; background: var(--gold); color: var(--night); cursor: pointer; }
+  form.signup button:hover { background: var(--blush); }
+
+  .statsbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .6rem; max-width: 680px; margin: 0 auto 1.2rem; }
+  .stat { background: #ffffff0d; border: 1px solid #c4b2ff33; border-radius: 16px; padding: .6rem .4rem; text-align: center; }
+  .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; color: var(--gold); }
+  .stat span { font-size: .75rem; color: var(--lilac); }
+  .nmin { width: 100%; margin: 0 0 .4rem; padding: .8rem 1rem; font: inherit; color: var(--cream); background: #0d071866; border: 1.5px solid var(--lilac); border-radius: 999px; text-align: center; }
+  .hint { font-size: .85rem; color: var(--lilac); margin: .2rem 0 1rem; }
+  .tabs { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tabs button { font: inherit; font-weight: 800; font-size: .85rem; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid var(--lilac); background: transparent; color: var(--lilac); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--gold); color: var(--night); border-color: var(--gold); }
+  .lb-me { text-align: center; color: var(--gold); font-weight: 800; margin: 0 0 .8rem; min-height: 1.5em; }
+  .lb { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; gap: .5rem; }
+  .lb li { display: grid; grid-template-columns: 3.2rem 2.2rem 1fr auto auto; gap: .6rem; align-items: center; padding: .55rem .8rem; border-radius: 14px; background: #ffffff0d; border: 1px solid #c4b2ff26; }
+  .lb .rk { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
+  .lb .av { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blush), var(--lilac)); color: var(--night); font-weight: 800; }
+  .lb .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb .pt { font-weight: 800; color: var(--gold); }
+  .lb .wn { color: var(--lilac); font-size: .85rem; }
+  .lb li.m1 { background: linear-gradient(90deg, #ffd76a33, #ffffff0d); border-color: #ffd76a; box-shadow: 0 0 24px #ffd76a44; }
+  .lb li.m2 { background: linear-gradient(90deg, #d9dde855, #ffffff0d); border-color: #d9dde8; box-shadow: 0 0 18px #d9dde833; }
+  .lb li.m3 { background: linear-gradient(90deg, #d9965a44, #ffffff0d); border-color: #d9965a; box-shadow: 0 0 16px #d9965a33; }
+  .lb li.me { outline: 2px solid var(--blush); }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 160%); background: var(--gold); color: var(--night); padding: .7rem 1.3rem; border-radius: 999px; font-weight: 800; transition: transform .45s var(--ease); z-index: 20; max-width: 90vw; text-align: center; }
+  .toast.show { transform: translate(-50%, 0); }
+  .c-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.2rem; align-items: start; }
+  @media (max-width: 860px) { .c-grid { grid-template-columns: 1fr; } }
+  .c-card { background: #ffffff0d; backdrop-filter: blur(10px); border: 1.5px solid #c4b2ff44; border-radius: 22px; padding: 1.2rem; box-shadow: 0 16px 40px #0d071866; min-width: 0; }
+  .c-card h3 { font-family: "Fraunces", Georgia, serif; margin: 0 0 .7rem; }
+  .c-card input, .c-card select, .c-card textarea { font: inherit; color: var(--cream); background: #0d071866; border: 1.5px solid var(--lilac); border-radius: 14px; padding: .6rem .8rem; width: 100%; margin-bottom: .5rem; }
+  .c-card button { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: .55rem 1.1rem; background: linear-gradient(120deg, var(--blush), var(--gold)); color: var(--night); cursor: pointer; }
+  .c-card button:disabled { opacity: .5; cursor: wait; }
+  .cats { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .9rem; }
+  .cats button, .acts button, .rb { background: transparent; color: var(--lilac); border: 1.5px solid var(--lilac); padding: .35rem .8rem; font-size: .8rem; }
+  .cats button[aria-pressed="true"] { background: var(--gold); color: var(--night); border-color: var(--gold); }
+  .pform { display: grid; gap: .3rem; margin-bottom: 1rem; }
+  .pform button { justify-self: end; }
+  .pcard { border-radius: 16px; padding: .9rem; background: linear-gradient(135deg, #ffffff12, #ffffff06); border: 1px solid #c4b2ff26; margin-bottom: .8rem; transition: transform .3s var(--ease), box-shadow .3s; }
+  .pcard:hover { transform: translateY(-3px); box-shadow: 0 14px 30px #0d071877; }
+  .phead { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .9rem; }
+  .cav { width: 2rem; height: 2rem; border-radius: 50%; display: inline-grid; place-items: center; color: var(--night); font-weight: 800; flex: none; }
+  .ctag { background: #0d071888; color: var(--gold); border-radius: 999px; padding: .1rem .6rem; font-size: .75rem; font-weight: 800; }
+  .ago { color: var(--lilac); font-size: .75rem; }
+  .pcard h4 { font-family: "Fraunces", Georgia, serif; margin: .5rem 0 .2rem; font-size: 1.15rem; }
+  .pbody { margin: 0 0 .6rem; color: #f3dfe9; white-space: pre-wrap; word-break: break-word; }
+  .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .rb { margin-top: .3rem; }
+  .cbox { margin-top: .7rem; border-top: 1px solid #c4b2ff33; padding-top: .6rem; }
+  .citem { padding: .4rem .6rem; border-radius: 10px; background: #0d071855; margin-bottom: .35rem; font-size: .92rem; word-break: break-word; }
+  .citem.reply { margin-left: 1.2rem; border-left: 2px solid var(--blush); }
+  .cform { display: flex; gap: .4rem; margin-top: .4rem; }
+  .cform input, .cform button { margin: 0; width: auto; }
+  .chatlog { height: 260px; overflow-y: auto; background: #0d071855; border-radius: 14px; padding: .6rem; margin-bottom: .5rem; }
+  .cmsg { font-size: .9rem; margin-bottom: .35rem; word-break: break-word; }
+  .cmsg b { color: var(--gold); }
+  .notif { color: var(--gold); font-weight: 800; font-size: .9rem; cursor: pointer; margin: .6rem 0 0; min-height: 1.2em; }
+  .ai-log { height: 380px; overflow-y: auto; background: #0d071855; border-radius: 16px; padding: .8rem; margin-bottom: .7rem; display: flex; flex-direction: column; gap: .5rem; }
+  .ai-msg { margin: 0; padding: .55rem .8rem; border-radius: 14px; max-width: 92%; white-space: pre-wrap; word-break: break-word; font-size: .95rem; }
+  .ai-msg.bot { background: #ffffff14; align-self: flex-start; border: 1px solid #c4b2ff33; }
+  .ai-msg.me { background: linear-gradient(120deg, #7b3fbf88, #6b5bd688); align-self: flex-end; }
+  .aiform { display: flex; gap: .4rem; }
+  .aiform input { margin: 0; }
+  .aiform button { flex: none; width: auto; }
+  .cap { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: radial-gradient(circle at 50% 30%, #2d1b4ef2, #0d0718fa); backdrop-filter: blur(6px); animation: capIn .6s var(--ease); }
+  .cap[hidden] { display: none; }
+  .cap::before, .cap::after { content: ""; position: fixed; left: 0; right: 0; height: 9vh; background: #000; pointer-events: none; }
+  .cap::before { top: 0; } .cap::after { bottom: 0; }
+  .cap-in { width: min(600px, 100%); text-align: center; max-height: 86vh; overflow: auto; padding: 1.4rem; border-radius: 26px; background: #ffffff0d; border: 1.5px solid #c4b2ff55; box-shadow: 0 0 60px #ff7fa533; }
+  .cap-in h2 { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: clamp(1.7rem, 5vw, 2.5rem); margin: .4rem 0; background: linear-gradient(100deg, var(--blush), var(--cream), var(--lilac)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cap-p { color: #f3dfe9; margin: 0 0 1rem; }
+  .cap-k { color: var(--gold); font-weight: 800; margin: 0; letter-spacing: .02em; }
+  .cap-dots { display: flex; justify-content: center; gap: .5rem; margin-bottom: .4rem; }
+  .cap-dots span { width: 10px; height: 10px; border-radius: 50%; background: #ffffff33; }
+  .cap-dots span.now { background: var(--blush); box-shadow: 0 0 12px var(--blush); }
+  .cap-dots span.done { background: var(--gold); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .tile { position: relative; aspect-ratio: 1; padding: 0; border-radius: 14px; overflow: hidden; border: 3px solid transparent; background: #000; cursor: pointer; transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile:hover { transform: scale(1.03); }
+  .tile.sel { border-color: var(--gold); box-shadow: 0 0 26px #ffd591aa; }
+  .tile.sel::after { content: "✦"; position: absolute; top: 6px; right: 8px; color: var(--gold); font-size: 1.3rem; text-shadow: 0 0 10px #ffd591; }
+  .cap-cancel { margin-top: .8rem; background: transparent; color: var(--lilac); border: 1.5px solid var(--lilac); border-radius: 999px; padding: .5rem 1.2rem; font: inherit; font-weight: 700; cursor: pointer; }
+  .cap.shake .cap-in { animation: capShake .5s; }
+  .cap.flash .cap-in { animation: capFlash 1.4s var(--ease); }
+  @keyframes capIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes capShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-12px); } 40% { transform: translateX(12px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(6px); } }
+  @keyframes capFlash { 0% { box-shadow: 0 0 0 #ffd591; } 40% { box-shadow: 0 0 120px #ffd591; } 100% { box-shadow: 0 0 60px #ff7fa533; } }
+  #human .btn { margin-top: .4rem; }
+  body:not(.unlocked) { overflow: hidden; }
+  .intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; overflow: hidden; padding: max(1rem, env(safe-area-inset-top, 0px)) 1.2rem max(1rem, env(safe-area-inset-bottom, 0px)); background: radial-gradient(circle at 50% 35%, #4a2468 0%, #1a1030 45%, #07040f 100%); transition: opacity .9s var(--ease), visibility .9s; }
+  .intro.gone { opacity: 0; visibility: hidden; }
+  .intro::before, .intro::after { content: ""; position: absolute; left: 0; right: 0; height: 11vh; background: #000; z-index: 2; pointer-events: none; animation: barIn 1.1s var(--ease) both; }
+  .intro::before { top: 0; transform-origin: top; }
+  .intro::after { bottom: 0; transform-origin: bottom; animation-delay: .15s; }
+  .intro-glow { position: absolute; width: 130vmin; height: 130vmin; border-radius: 50%; background: radial-gradient(circle, #ff7fa540, transparent 60%); animation: glow 3.6s ease-in-out infinite; pointer-events: none; }
+  .intro-stars { position: absolute; inset: 0; pointer-events: none; }
+  .intro-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 8px var(--blush); animation: twinkle 2.4s ease-in-out infinite; }
+  .intro-in { position: relative; z-index: 3; text-align: center; width: 100%; max-width: 520px; animation: introIn 1.4s var(--ease) .2s both; }
+  .intro-k { color: var(--gold); font-weight: 800; letter-spacing: .28em; font-size: clamp(.75rem, 3vw, 1rem); margin: 0 0 .6rem; text-transform: uppercase; }
+  .intro h1 { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2.3rem, 13vw, 6rem); line-height: 1.02; margin: 0 0 1.2rem; background: linear-gradient(100deg, var(--blush), var(--cream) 40%, var(--gold) 55%, var(--cream) 70%, var(--lilac)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 2.6s linear infinite; filter: drop-shadow(0 0 30px #ff7fa566); overflow-wrap: anywhere; }
+  .intro h1 span { color: var(--gold); -webkit-text-fill-color: var(--gold); font-style: normal; }
+  .intro-bar { width: min(78vw, 420px); height: 6px; margin: 0 auto 1rem; border-radius: 999px; background: #ffffff22; overflow: hidden; box-shadow: 0 0 20px #c4b2ff44; }
+  .intro-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blush), var(--gold), var(--lilac)); box-shadow: 0 0 16px var(--gold); }
+  .intro-s { color: #f3dfe9; margin: 0 0 1rem; font-size: clamp(.85rem, 3.6vw, 1rem); }
+  .intro-skip { font: inherit; font-size: .85rem; font-weight: 800; color: var(--lilac); background: transparent; border: 1.5px solid var(--lilac); border-radius: 999px; padding: .6rem 1.2rem; min-height: 44px; min-width: 44px; cursor: pointer; opacity: 0; animation: fadeIn .6s ease 1s forwards; }
+  .intro-skip:hover, .intro-skip:focus-visible { color: var(--gold); border-color: var(--gold); }
+  @keyframes barIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes introIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes glow { 0%, 100% { transform: scale(.92); opacity: .7; } 50% { transform: scale(1.06); opacity: 1; } }
+  @keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @media (max-width: 480px) { .intro-stars i:nth-child(n+9) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .intro *, .intro::before, .intro::after { animation: none !important; } .intro-skip { opacity: 1; } }
+  .cap-canvas { display: block; width: 100%; max-width: 300px; height: auto; margin: 1rem auto; border-radius: 14px; border: 1.5px solid var(--lilac); box-shadow: 0 0 24px #c4b2ff44; }
+  .cap-row { display: flex; gap: .5rem; justify-content: center; max-width: 340px; margin: 0 auto 1rem; }
+  .cap-input { flex: 1; font: inherit; font-size: 1.2rem; font-weight: 800; letter-spacing: .2em; text-align: center; text-transform: uppercase; padding: .6rem; border-radius: 999px; border: 1.5px solid var(--lilac); background: #0d071866; color: var(--cream); min-width: 0; }
+  .cap-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 16px #ffd59166; }
+  .cap-refresh { width: 46px; border-radius: 999px; border: 1.5px solid var(--lilac); background: transparent; color: var(--lilac); font-size: 1.2rem; cursor: pointer; }
+  .sub { font-family: "Fraunces", Georgia, serif; font-size: 1.4rem; color: var(--gold); margin: 1.6rem 0 1rem; }
+  .p-girl { --art: linear-gradient(160deg, #ffb3c7, #c46bd6 55%, #2d1b4e); }
+  .p-gamegirl { --art: linear-gradient(160deg, #7ef0d8, #2ec4b6 45%, #1a1030); }
+  footer { text-align: center; padding: 1rem 0 3rem; color: var(--lilac); font-size: .9rem; }
+  footer .serif { font-style: italic; font-size: 1.05rem; color: var(--blush); }
+</style>
+</head>
+<body>
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+  <div class="orb c" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <i style="left:8%;top:110%;animation-delay:0s"></i>
+    <i style="left:22%;top:120%;animation-delay:-3s"></i>
+    <i style="left:37%;top:105%;animation-delay:-6s"></i>
+    <i style="left:52%;top:115%;animation-delay:-9s"></i>
+    <i style="left:66%;top:110%;animation-delay:-2s"></i>
+    <i style="left:81%;top:120%;animation-delay:-11s"></i>
+    <i style="left:93%;top:108%;animation-delay:-5s"></i>
+    <i style="left:15%;top:130%;animation-delay:-7s"></i>
+    <i style="left:45%;top:125%;animation-delay:-13s"></i>
+    <i style="left:73%;top:118%;animation-delay:-4s"></i>
+  </div>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="#top">outaku <b>+</b> gamers</a>
+      <div class="head-right">
+        <nav aria-label="Main">
+          <a href="#anime" data-i18n="navAnime">Anime</a>
+          <a href="#manhwa" data-i18n="navManhwa">Manhwa</a>
+          <a href="#steam" data-i18n="navGames">Games</a>
+          <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+          <a href="#leaderboard" data-i18n="navLb">Leaderboard</a>
+          <a href="#community" data-i18n="cNav">Otaku community</a>
+          <a href="#otaku-ai" data-i18n="aiNav">Otaku AI</a>
+          <a href="#girls" data-i18n="navGz">Girls zone</a>
+        </nav>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="dr" aria-pressed="false">الدارجة</button>
+          <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+          <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top" aria-labelledby="title">
+        <div class="inner">
+          <p class="kicker" data-i18n="kicker">a little corner for fans who play and gamers who watch</p>
+          <h1 id="title">outaku <span class="plus">+</span> gamers</h1>
+          <p data-i18n="heroP">Find your next story, your next world, and the people who love them too.</p>
+          <a class="btn" href="#join" data-i18n="heroBtn">Get the first look</a>
+        </div>
+      </section>
+
+      <section class="reel" id="anime" aria-labelledby="anime-h">
+        <div class="reel-head"><h2 id="anime-h" data-i18n="animeH">Dramatic anime</h2><p data-i18n="animeP">Tears, twists, and tiny moments</p></div>
+        <div class="posters">
+          <article class="poster p-anime"><span class="tag" data-i18n="t1">Thriller</span><h3>Monster</h3><p data-i18n="d1">A surgeon, a hunt, and a moral puzzle that keeps tightening.</p></article>
+          <article class="poster p-anime"><span class="tag" data-i18n="t2">Epic</span><h3>Vinland Saga</h3><p data-i18n="d2">Revenge slowly turns into something quieter and more human.</p></article>
+          <article class="poster p-anime"><span class="tag" data-i18n="t3">Heartfelt</span><h3>Violet Evergarden</h3><p data-i18n="d3">Letters, loss, and learning what words can carry.</p></article>
+          <article class="poster p-anime"><span class="tag" data-i18n="t4">Romance</span><h3>Your Lie in April</h3><p data-i18n="d4">Music, grief, and a love story that hits hard.</p></article>
+        </div>
+      </section>
+
+      <section class="reel" id="manhwa" aria-labelledby="manhwa-h">
+        <div class="reel-head"><h2 id="manhwa-h" data-i18n="manhwaH">Manhwa</h2><p data-i18n="manhwaP">Worlds you can read in one sitting</p></div>
+        <div class="posters">
+          <article class="poster p-manhwa"><span class="tag" data-i18n="t5">Action</span><h3>Solo Leveling</h3><p data-i18n="d5">A weak hunter gets a second chance at real power.</p></article>
+          <article class="poster p-manhwa"><span class="tag" data-i18n="t6">Fantasy</span><h3>Tower of God</h3><p data-i18n="d6">Climb a tower where every floor is a new test.</p></article>
+          <article class="poster p-manhwa"><span class="tag" data-i18n="t7">Reincarnation</span><h3>The Beginning After the End</h3><p data-i18n="d7">A reborn king starts over in a world that is new to him.</p></article>
+          <article class="poster p-manhwa"><span class="tag" data-i18n="t8">Meta</span><h3>Omniscient Reader's Viewpoint</h3><p data-i18n="d8">A reader finds the story he follows is coming true.</p></article>
+        </div>
+      </section>
+
+      <section class="reel" id="steam" aria-labelledby="steam-h">
+        <div class="reel-head"><h2 id="steam-h" data-i18n="steamH">Steam games</h2><p data-i18n="steamP">Cozy, clever, and a little bit heartbreaking</p></div>
+        <div class="posters">
+          <article class="poster p-steam"><span class="tag" data-i18n="t9">Roguelike</span><h3>Hades</h3><p data-i18n="d9">Escape the underworld, and enjoy the family drama on the way out.</p></article>
+          <article class="poster p-steam"><span class="tag" data-i18n="t10">Adventure</span><h3>Hollow Knight</h3><p data-i18n="d10">A quiet, enormous insect kingdom waiting to be explored.</p></article>
+          <article class="poster p-steam"><span class="tag" data-i18n="t11">Platformer</span><h3>Celeste</h3><p data-i18n="d11">Precise climbing and a story about anxiety and courage.</p></article>
+          <article class="poster p-steam"><span class="tag" data-i18n="t12">RPG</span><h3>Disco Elysium</h3><p data-i18n="d12">A detective RPG where your own thoughts talk back.</p></article>
+        </div>
+      </section>
+
+      <section class="quiz" id="quiz" aria-labelledby="quiz-h">
+        <div class="reel-head"><h2 id="quiz-h" data-i18n="quizH">Anime quiz 🎌</h2><p data-i18n="quizP">Endless game 🎮 how far can you go?</p></div>
+        <div class="statsbar" id="stats"></div>
+        <div class="qbox" id="qbox"></div>
+      </section>
+
+      <section class="reel" id="leaderboard" aria-labelledby="lb-h">
+        <div class="reel-head"><h2 id="lb-h" data-i18n="lbH">Leaderboard 🏆</h2><p data-i18n="lbP">Top 100 players</p></div>
+        <div class="tabs" id="tabs" role="group">
+          <button type="button" data-p="all" data-i18n="all" aria-pressed="true">All time</button>
+          <button type="button" data-p="week" data-i18n="week" aria-pressed="false">This week</button>
+          <button type="button" data-p="day" data-i18n="day" aria-pressed="false">Today</button>
+        </div>
+        <p class="lb-me" id="lbMe"></p>
+        <ol class="lb" id="lbList"></ol>
+      </section>
+
+      <section class="reel" id="girls" aria-labelledby="gz-h">
+        <div class="reel-head"><h2 id="gz-h" data-i18n="gzH">Girls zone 👑</h2><p data-i18n="gzP">Heroines from anime and games you will love</p></div>
+        <h3 class="sub" data-i18n="gzAnime">Anime girls</h3>
+        <div class="posters">
+          <article class="poster p-girl"><span class="tag" data-i18n="gtMagic">Magical girl</span><h3>Sailor Moon</h3><p data-i18n="gz1">A clumsy girl becomes a warrior fighting for love and justice.</p></article>
+          <article class="poster p-girl"><span class="tag" data-i18n="gtSol">Slice of life</span><h3>Kiki's Delivery Service</h3><p data-i18n="gz2">A young witch starts her own delivery service in a new town.</p></article>
+          <article class="poster p-girl"><span class="tag" data-i18n="gtDrama">Drama</span><h3>Fruits Basket</h3><p data-i18n="gz3">Tohru Honda brings warmth into a household with a painful secret.</p></article>
+          <article class="poster p-girl"><span class="tag" data-i18n="gtMagic">Magical girl</span><h3>Cardcaptor Sakura</h3><p data-i18n="gz4">Sakura hunts magical cards and learns courage one card at a time.</p></article>
+        </div>
+        <h3 class="sub" data-i18n="gzGame">Game girls</h3>
+        <div class="posters">
+          <article class="poster p-gamegirl"><span class="tag" data-i18n="gtRpg">Action RPG</span><h3>Horizon Zero Dawn</h3><p data-i18n="gz5">Aloy explores a future Earth ruled by machines and ancient mysteries.</p></article>
+          <article class="poster p-gamegirl"><span class="tag" data-i18n="gtAdv">Adventure</span><h3>Tomb Raider</h3><p data-i18n="gz6">Lara Croft braves ancient tombs and dangerous expeditions.</p></article>
+          <article class="poster p-gamegirl"><span class="tag" data-i18n="gtNarr">Narrative</span><h3>Life is Strange</h3><p data-i18n="gz7">Max can rewind time, and every choice changes the story.</p></article>
+          <article class="poster p-gamegirl"><span class="tag" data-i18n="gtAct">Action</span><h3>Bayonetta</h3><p data-i18n="gz8">Bayonetta fights demons with style, hair-powered magic, and attitude.</p></article>
+        </div>
+      </section>
+
+      <section class="reel" id="community" aria-labelledby="c-h">
+        <div class="reel-head"><h2 id="c-h" data-i18n="cH">Otaku community 🤝</h2><p data-i18n="cP">Posts, live chat and recommendations from fans</p></div>
+        <div class="c-grid">
+          <div class="c-card">
+            <input id="cSearch" type="search" data-i18n-ph="searchPh" placeholder="Search discussions…" aria-label="Search">
+            <div class="cats" id="cats" role="group">
+              <button type="button" data-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+              <button type="button" data-cat="anime" aria-pressed="false" data-i18n="catAnime">Anime</button>
+              <button type="button" data-cat="manga" aria-pressed="false" data-i18n="catManga">Manga</button>
+              <button type="button" data-cat="manhwa" aria-pressed="false" data-i18n="catManhwa">Manhwa</button>
+              <button type="button" data-cat="gaming" aria-pressed="false" data-i18n="catGaming">Gaming</button>
+              <button type="button" data-cat="theories" aria-pressed="false" data-i18n="catTheories">Anime Theories</button>
+              <button type="button" data-cat="recs" aria-pressed="false" data-i18n="catRec">Recommendations</button>
+            </div>
+            <form class="pform" id="pform">
+              <select id="pCat" aria-label="Category">
+                <option value="anime" data-i18n="catAnime">Anime</option>
+                <option value="manga" data-i18n="catManga">Manga</option>
+                <option value="manhwa" data-i18n="catManhwa">Manhwa</option>
+                <option value="gaming" data-i18n="catGaming">Gaming</option>
+                <option value="theories" data-i18n="catTheories">Anime Theories</option>
+                <option value="recs" data-i18n="catRec">Recommendations</option>
+              </select>
+              <input id="pTitle" data-i18n-ph="titlePh" maxlength="120" placeholder="Title">
+              <textarea id="pBody" data-i18n-ph="bodyPh" maxlength="4000" rows="3" placeholder="Share your thoughts…"></textarea>
+              <button type="submit" data-i18n="publish">Publish</button>
+            </form>
+            <div id="postList"></div>
+          </div>
+          <div class="c-card">
+            <h3 data-i18n="chatH">Live chat</h3>
+            <select id="chatRoom" aria-label="Room">
+              <option value="anime" data-i18n="catAnime">Anime</option>
+              <option value="manga" data-i18n="catManga">Manga</option>
+              <option value="manhwa" data-i18n="catManhwa">Manhwa</option>
+              <option value="gaming" data-i18n="catGaming">Gaming</option>
+              <option value="theories" data-i18n="catTheories">Anime Theories</option>
+              <option value="recs" data-i18n="catRec">Recommendations</option>
+            </select>
+            <div class="chatlog" id="chatLog"></div>
+            <form class="cform" id="chatForm"><input id="chatIn" data-i18n-ph="chatPh" maxlength="300" placeholder="Say something…" aria-label="Message"><button type="submit" data-i18n="send">Send</button></form>
+            <p class="notif" id="notif"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="reel" id="otaku-ai" aria-labelledby="ai-h">
+        <div class="reel-head"><h2 id="ai-h" data-i18n="aiH">Otaku AI 🤖</h2><p data-i18n="aiP">Ask for anime, manhwa, manga or game picks</p></div>
+        <div class="c-card">
+          <div class="ai-log" id="aiLog" aria-live="polite"></div>
+          <form class="aiform" id="aiForm">
+            <input id="aiIn" data-i18n-ph="aiPh" maxlength="1000" placeholder="e.g. Recommend a manhwa like Solo Leveling" aria-label="Message to Otaku AI">
+            <button id="aiSend" type="submit" data-i18n="aiSend">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="ticket" id="join" aria-labelledby="join-h">
+        <h2 id="join-h" data-i18n="joinH">Save your seat</h2>
+        <p data-i18n="joinP">Leave your email and we will let you know the moment outaku + gamers opens its doors.</p>
+        <form class="signup" id="signup">
+          <label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label>
+          <input id="email" type="email" required data-i18n-ph="emailPh" placeholder="you@example.com" autocomplete="email">
+          <button type="submit" data-i18n="joinBtn">Save my seat</button>
+        </form>
+      </section>
+    </main>
+
+    <footer><span class="serif">outaku + gamers</span><br><span data-i18n="footer">made with a little bit of starlight</span></footer>
+  </div>
+
+<div class="intro" id="intro" aria-label="Loading">
+  <div class="intro-glow" aria-hidden="true"></div>
+  <div class="intro-stars" aria-hidden="true">
+    <i style="left:8%;top:14%;animation-delay:0s"></i>
+    <i style="left:86%;top:12%;animation-delay:-.8s"></i>
+    <i style="left:20%;top:78%;animation-delay:-1.6s"></i>
+    <i style="left:78%;top:72%;animation-delay:-.4s"></i>
+    <i style="left:50%;top:10%;animation-delay:-2s"></i>
+    <i style="left:12%;top:48%;animation-delay:-1.2s"></i>
+    <i style="left:90%;top:44%;animation-delay:-2.4s"></i>
+    <i style="left:36%;top:88%;animation-delay:-.6s"></i>
+    <i style="left:64%;top:22%;animation-delay:-1.8s"></i>
+    <i style="left:30%;top:24%;animation-delay:-.2s"></i>
+    <i style="left:70%;top:90%;animation-delay:-2.2s"></i>
+    <i style="left:44%;top:66%;animation-delay:-1s"></i>
+  </div>
+  <div class="intro-in">
+    <p class="intro-k" data-i18n="introK">Entering the gate</p>
+    <h1>outaku <span>+</span> gamers</h1>
+    <div class="intro-bar" aria-hidden="true"><i id="introBar"></i></div>
+    <p class="intro-s" data-i18n="introS">Pass the trial to enter the otaku world</p>
+    <button type="button" class="intro-skip" id="introSkip" data-i18n="introSkip">Skip</button>
+  </div>
+</div>
+<div class="cap" id="cap" hidden role="dialog" aria-modal="true" aria-label="Human check">
+  <div class="cap-in" id="capBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  var L = {
+    en: {
+      kicker: 'a little corner for fans who play and gamers who watch',
+      heroP: 'Find your next story, your next world, and the people who love them too.',
+      heroBtn: 'Get the first look',
+      navAnime: 'Anime', navManhwa: 'Manhwa', navGames: 'Games', navQuiz: 'Quiz',
+      animeH: 'Dramatic anime', animeP: 'Tears, twists, and tiny moments',
+      manhwaH: 'Manhwa', manhwaP: 'Worlds you can read in one sitting',
+      steamH: 'Steam games', steamP: 'Cozy, clever, and a little bit heartbreaking',
+      quizH: 'Anime quiz 🎌', quizP: 'Endless game 🎮 how far can you go?',
+      joinH: 'Save your seat', joinP: 'Leave your email and we will let you know the moment outaku + gamers opens its doors.',
+      joinBtn: 'Save my seat', emailPh: 'you@example.com',
+      footer: 'made with a little bit of starlight',
+      t1: 'Thriller', t2: 'Epic', t3: 'Heartfelt', t4: 'Romance', t5: 'Action', t6: 'Fantasy', t7: 'Reincarnation', t8: 'Meta', t9: 'Roguelike', t10: 'Adventure', t11: 'Platformer', t12: 'RPG',
+      d1: 'A surgeon, a hunt, and a moral puzzle that keeps tightening.',
+      d2: 'Revenge slowly turns into something quieter and more human.',
+      d3: 'Letters, loss, and learning what words can carry.',
+      d4: 'Music, grief, and a love story that hits hard.',
+      d5: 'A weak hunter gets a second chance at real power.',
+      d6: 'Climb a tower where every floor is a new test.',
+      d7: 'A reborn king starts over in a world that is new to him.',
+      d8: 'A reader finds the story he follows is coming true.',
+      d9: 'Escape the underworld, and enjoy the family drama on the way out.',
+      d10: 'A quiet, enormous insect kingdom waiting to be explored.',
+      d11: 'Precise climbing and a story about anxiety and courage.',
+      d12: 'A detective RPG where your own thoughts talk back.',
+      score: 'Score', streak: 'Streak', level: 'Level', question: 'Question',
+      ok: 'Nice!', no: 'The answer is', timeout: "Time's up!", nextQ: 'Next question ⬅',
+      startH: 'Ready? 🎌', startP: 'You have 3 hearts ❤️. Each mistake costs one. Keep answering right to build points and streak 🔥. Every 5 correct answers is a new level, and the timer gets shorter ⏱️',
+      startBtn: 'Start 🚀', overH: 'Game over 💔', overBest: 'Best score', overCorrect: 'Correct answers', again: 'Play again 🎮'
+    },
+    dr: {
+      kicker: 'ركن صغير للي كيحبو الأنمي وللقيمرز اللي كيتفرجو',
+      heroP: 'لقى القصة الجاية ديالك، والعالم الجديد، والناس اللي كيحبوه معاك.',
+      heroBtn: 'شوف الأول',
+      navAnime: 'أنمي', navManhwa: 'مانهوا', navGames: 'ألعاب', navQuiz: 'مسابقة',
+      animeH: 'أنمي دراماتيكي', animeP: 'دموع، تويسات، ولحظات صغيرة',
+      manhwaH: 'مانهوا', manhwaP: 'عوالم تقدر تقراها فجلسة وحدة',
+      steamH: 'ألعاب Steam', steamP: 'مريحة، ذكية، وشوية محزنة',
+      quizH: 'مسابقة الأنمي 🎌', quizP: 'لعبة بلا نهاية 🎮 شحال توصل؟',
+      joinH: 'حجز المقعد ديالك', joinP: 'سجل الإيميل ديالك وغنعلموك فاللحظة اللي يحل فيها outaku + gamers.',
+      joinBtn: 'احجز مقعدي', emailPh: 'you@example.com',
+      footer: 'صنع بشوية ديال النجوم',
+      t1: 'تشويق', t2: 'ملحمي', t3: 'مؤثر', t4: 'رومانسي', t5: 'أكشن', t6: 'فانتازيا', t7: 'تناسخ', t8: 'ميتا', t9: 'روغ لايك', t10: 'مغامرة', t11: 'منصات', t12: 'آر بي جي',
+      d1: 'جراح، مطاردة، ولغز أخلاقي كيزيد يتعقد.',
+      d2: 'الانتقام كيولي شي حاجة هادية وإنسانية أكثر.',
+      d3: 'الرسايل، الفقدان، وتعلم قيمة الكلمات.',
+      d4: 'موسيقى، حزن، وقصة حب كتضرب فالقلب.',
+      d5: 'صياد ضعيف كيتعطاه فرصة تانية باش يولي قوي.',
+      d6: 'طلع فبرج كل طابق فيه تحدي جديد.',
+      d7: 'ملك كيرجع للحياة كيبدا من الصفر فعالم جديد عليه.',
+      d8: 'قارئ كيلقى القصة اللي كيتابعها كتولي واقع.',
+      d9: 'هرب من العالم السفلي، وشوف دراما العيلة فطريق الخروج.',
+      d10: 'مملكة حشرات هادية وكبيرة بزاف كتستنى تكتشفها.',
+      d11: 'تسلق دقيق وقصة على القلق والشجاعة.',
+      d12: 'لعبة RPG بوليسية فيها أفكارك كيجاوبوك.',
+      score: 'النقاط', streak: 'السلسلة', level: 'المستوى', question: 'سؤال',
+      ok: 'زوينة!', no: 'الجواب هو', timeout: 'الوقت سالا!', nextQ: 'السؤال الجاي ⬅',
+      startH: 'واش نتا مستعد؟ 🎌', startP: 'عندك 3 قلوب ❤️. كل غلطة كتخسر واحد. كل ما جاوبتي صح، النقاط والسلسلة كيزيدو 🔥. كل 5 جوابات صح كتطلع مستوى، والوقت كيقل ⏱️',
+      startBtn: 'بدا 🚀', overH: 'خسرتي 💔', overBest: 'أحسن نتيجة', overCorrect: 'جوابات صحاح', again: 'عاود اللعب 🎮'
+    },
+    ar: {
+      kicker: 'ركن صغير لمحبي الأنمي ولاعبي الألعاب الذين يشاهدون',
+      heroP: 'اكتشف قصتك القادمة وعالمك الجديد، والأشخاص الذين يحبونهما مثلك.',
+      heroBtn: 'تعرّف على الموقع',
+      navAnime: 'أنمي', navManhwa: 'مانهوا', navGames: 'ألعاب', navQuiz: 'مسابقة',
+      animeH: 'أنمي درامي', animeP: 'دموع، تحولات مفاجئة، ولحظات صغيرة',
+      manhwaH: 'مانهوا', manhwaP: 'عوالم يمكنك قراءتها في جلسة واحدة',
+      steamH: 'ألعاب Steam', steamP: 'مريحة، ذكية، ومؤلمة قليلا',
+      quizH: 'مسابقة الأنمي 🎌', quizP: 'لعبة بلا نهاية 🎮 إلى أي مدى تصل؟',
+      joinH: 'احجز مقعدك', joinP: 'اترك بريدك الإلكتروني وسنخبرك في اللحظة التي يفتح فيها outaku + gamers أبوابه.',
+      joinBtn: 'احجز مقعدي', emailPh: 'you@example.com',
+      footer: 'صُنع بقليل من ضوء النجوم',
+      t1: 'تشويق', t2: 'ملحمي', t3: 'مؤثر', t4: 'رومانسي', t5: 'أكشن', t6: 'فانتازيا', t7: 'إعادة ميلاد', t8: 'ميتا', t9: 'روغ لايك', t10: 'مغامرة', t11: 'منصات', t12: 'آر بي جي',
+      d1: 'جراح، ومطاردة، ولغز أخلاقي يزداد تعقيدا.',
+      d2: 'تتحول الرغبة في الانتقام إلى شيء أهدأ وأكثر إنسانية.',
+      d3: 'رسائل وفقدان وتعلّم ما يمكن للكلمات أن تحمله.',
+      d4: 'موسيقى وحزن وقصة حب مؤثرة.',
+      d5: 'صياد ضعيف يحصل على فرصة ثانية لينال قوة حقيقية.',
+      d6: 'تسلّق برجا كل طابق فيه اختبار جديد.',
+      d7: 'ملك يولد من جديد ويبدأ من الصفر في عالم جديد عليه.',
+      d8: 'قارئ يكتشف أن القصة التي يتابعها تتحقق.',
+      d9: 'اهرب من العالم السفلي واستمتع بدراما العائلة في طريق الخروج.',
+      d10: 'مملكة حشرات هادئة وشاسعة تنتظر من يكتشفها.',
+      d11: 'تسلق دقيق وقصة عن القلق والشجاعة.',
+      d12: 'لعبة أدوار بوليسية حيث تتحدث أفكارك معك.',
+      score: 'النقاط', streak: 'السلسلة', level: 'المستوى', question: 'سؤال',
+      ok: 'أحسنت!', no: 'الجواب هو', timeout: 'انتهى الوقت!', nextQ: 'السؤال التالي ⬅',
+      startH: 'هل أنت جاهز؟ 🎌', startP: 'لديك 3 قلوب ❤️. كل خطأ يكلفك قلبا. استمر في الإجابة الصحيحة لتجمع النقاط والسلسلة 🔥. كل 5 إجابات صحيحة تمنحك مستوى جديدا، ويقل الوقت ⏱️',
+      startBtn: 'ابدأ 🚀', overH: 'انتهت اللعبة 💔', overBest: 'أفضل نتيجة', overCorrect: 'إجابات صحيحة', again: 'العب مرة أخرى 🎮'
+    },
+    fr: {
+      kicker: 'un petit coin pour les fans d’anime qui jouent et les gamers qui regardent',
+      heroP: 'Trouvez votre prochaine histoire, votre prochain monde et les gens qui les aiment aussi.',
+      heroBtn: 'Découvrir',
+      navAnime: 'Anime', navManhwa: 'Manhwa', navGames: 'Jeux', navQuiz: 'Quiz',
+      animeH: 'Anime dramatiques', animeP: 'Larmes, rebondissements et petits moments',
+      manhwaH: 'Manhwa', manhwaP: 'Des mondes à lire d’une traite',
+      steamH: 'Jeux Steam', steamP: 'Douillets, malins et un peu déchirants',
+      quizH: 'Quiz anime 🎌', quizP: 'Partie sans fin 🎮 jusqu’où iras-tu ?',
+      joinH: 'Réservez votre place', joinP: 'Laissez votre e-mail et nous vous préviendrons dès l’ouverture de outaku + gamers.',
+      joinBtn: 'Réserver ma place', emailPh: 'vous@exemple.com',
+      footer: 'fait avec un peu de poussière d’étoiles',
+      t1: 'Thriller', t2: 'Épique', t3: 'Émouvant', t4: 'Romance', t5: 'Action', t6: 'Fantasy', t7: 'Réincarnation', t8: 'Méta', t9: 'Roguelike', t10: 'Aventure', t11: 'Plateforme', t12: 'RPG',
+      d1: 'Un chirurgien, une traque et un dilemme moral qui se resserre.',
+      d2: 'La vengeance devient peu à peu quelque chose de plus calme et plus humain.',
+      d3: 'Lettres, deuil et ce que les mots peuvent porter.',
+      d4: 'Musique, chagrin et une histoire d’amour qui frappe fort.',
+      d5: 'Un chasseur faible obtient une seconde chance de devenir puissant.',
+      d6: 'Gravissez une tour où chaque étage est une nouvelle épreuve.',
+      d7: 'Un roi renaît et recommence à zéro dans un monde nouveau pour lui.',
+      d8: 'Un lecteur découvre que l’histoire qu’il suit devient réalité.',
+      d9: 'Échappez au monde souterrain et savourez le drame familial en chemin.',
+      d10: 'Un royaume d’insectes immense et silencieux à explorer.',
+      d11: 'Escalade précise et une histoire sur l’anxiété et le courage.',
+      d12: 'Un RPG policier où vos propres pensées vous répondent.',
+      score: 'Score', streak: 'Série', level: 'Niveau', question: 'Question',
+      ok: 'Bravo !', no: 'La réponse est', timeout: 'Temps écoulé !', nextQ: 'Question suivante ⬅',
+      startH: 'Prêt ? 🎌', startP: 'Vous avez 3 cœurs ❤️. Chaque erreur en coûte un. Enchaînez les bonnes réponses pour gagner des points et une série 🔥. Toutes les 5 bonnes réponses, un nouveau niveau, et le temps diminue ⏱️',
+      startBtn: 'Commencer 🚀', overH: 'Partie terminée 💔', overBest: 'Meilleur score', overCorrect: 'Bonnes réponses', again: 'Rejouer 🎮'
+    }
+  };
+  var X = {
+    en: { navLb: 'Leaderboard', lbH: 'Leaderboard 🏆', lbP: 'Top 100 players', all: 'All time', week: 'This week', day: 'Today', points: 'points', yourRank: 'Your rank', pickName: 'Pick a username', nameHint: 'Username: 2 to 16 characters', signin: 'Sign in to save your scores and appear on the leaderboard. You can still play now.', record: 'New personal record! 🎉', milestone: 'Milestone bonus! +', exhausted: 'Question bank cycled, starting fresh 🔁', stTotal: 'Total points', stLevel: 'Level', stStreak: 'Streak', stBest: 'Personal best', stCorrect: 'Correct answers', stWins: 'Victories', stTop: 'Highest level', noPlayers: 'No players yet. Be the first! 🥇', noRecord: 'Play to get on the board', saveErr: 'Could not save, will retry on the next answer' },
+    dr: { navLb: 'الترتيب', lbH: 'الترتيب 🏆', lbP: 'أحسن 100 لاعب', all: 'كل الوقت', week: 'هاد السيمانة', day: 'اليوم', points: 'نقطة', yourRank: 'الرتبة ديالك', pickName: 'اختار اسم المستخدم', nameHint: 'الاسم: من 2 لـ 16 حرف', signin: 'سجل الدخول باش تحفظ النقاط ديالك وتطلع فالترتيب. تقدر تلعب دابا.', record: 'رقم قياسي جديد! 🎉', milestone: 'مكافأة مرحلة! +', exhausted: 'الأسئلة سالاو، بدينا من جديد 🔁', stTotal: 'مجموع النقاط', stLevel: 'المستوى', stStreak: 'السلسلة', stBest: 'أحسن نتيجة ديالك', stCorrect: 'جوابات صحاح', stWins: 'انتصارات', stTop: 'أعلى مستوى', noPlayers: 'ما كاينش لاعبين بعد. كون الأول! 🥇', noRecord: 'العب باش تطلع فالترتيب', saveErr: 'ما قدرناش نحفظ، غنعاود فالجواب الجاي' },
+    ar: { navLb: 'الترتيب', lbH: 'لوحة الصدارة 🏆', lbP: 'أفضل 100 لاعب', all: 'كل الوقت', week: 'هذا الأسبوع', day: 'اليوم', points: 'نقطة', yourRank: 'ترتيبك', pickName: 'اختر اسم المستخدم', nameHint: 'اسم المستخدم: من 2 إلى 16 حرفا', signin: 'سجّل الدخول لحفظ نقاطك والظهور في لوحة الصدارة. يمكنك اللعب الآن.', record: 'رقم قياسي شخصي جديد! 🎉', milestone: 'مكافأة المرحلة! +', exhausted: 'نفدت الأسئلة، نبدأ من جديد 🔁', stTotal: 'مجموع النقاط', stLevel: 'المستوى', stStreak: 'السلسلة', stBest: 'أفضل نتيجة لك', stCorrect: 'إجابات صحيحة', stWins: 'انتصارات', stTop: 'أعلى مستوى', noPlayers: 'لا يوجد لاعبون بعد. كن الأول! 🥇', noRecord: 'العب لتظهر في اللوحة', saveErr: 'تعذّر الحفظ، سنعيد المحاولة مع الإجابة التالية' },
+    fr: { navLb: 'Classement', lbH: 'Classement 🏆', lbP: 'Top 100 joueurs', all: 'Tous les temps', week: 'Cette semaine', day: 'Aujourd’hui', points: 'points', yourRank: 'Votre rang', pickName: 'Choisissez un pseudo', nameHint: 'Pseudo : 2 à 16 caractères', signin: 'Connectez-vous pour sauvegarder vos scores et apparaître au classement. Vous pouvez jouer dès maintenant.', record: 'Nouveau record personnel ! 🎉', milestone: 'Bonus de palier ! +', exhausted: 'Banque de questions épuisée, on recommence 🔁', stTotal: 'Total de points', stLevel: 'Niveau', stStreak: 'Série', stBest: 'Meilleur score', stCorrect: 'Bonnes réponses', stWins: 'Victoires', stTop: 'Niveau max', noPlayers: 'Pas encore de joueurs. Soyez le premier ! 🥇', noRecord: 'Jouez pour apparaître au classement', saveErr: 'Sauvegarde impossible, nouvel essai à la prochaine réponse' }
+  };
+
+  var LEAD = { en: 'Who is the lead of {s}?', dr: 'شكون هو البطل ديال {s}؟', ar: 'من هو بطل {s}؟', fr: 'Qui est le héros de {s} ?' };
+  var QB = [
+    { id: 'L1', l: 1, s: 'One Piece', o: ['Monkey D. Luffy', 'Ichigo', 'Goku'] },
+    { id: 'L2', l: 1, s: 'Dragon Ball', o: ['Goku', 'Vegeta', 'Gohan'] },
+    { id: 'L3', l: 1, s: 'Attack on Titan', o: ['Eren Yeager', 'Naruto Uzumaki', 'Ichigo Kurosaki'] },
+    { id: 'L4', l: 1, s: 'Death Note', o: ['Light Yagami', 'L', 'Ryuk'] },
+    { id: 'L5', l: 1, s: 'Bleach', o: ['Ichigo Kurosaki', 'Renji Abarai', 'Byakuya Kuchiki'] },
+    { id: 'L6', l: 1, s: 'Demon Slayer', o: ['Tanjiro Kamado', 'Zenitsu Agatsuma', 'Inosuke Hashibira'] },
+    { id: 'L7', l: 1, s: 'Naruto', o: ['Naruto Uzumaki', 'Sasuke Uchiha', 'Kakashi Hatake'] },
+    { id: 'L8', l: 2, s: 'Hunter x Hunter', o: ['Gon Freecss', 'Killua Zoldyck', 'Kurapika'] },
+    { id: 'L9', l: 2, s: 'My Hero Academia', o: ['Izuku Midoriya', 'Katsuki Bakugo', 'Shoto Todoroki'] },
+    { id: 'L10', l: 2, s: 'Jujutsu Kaisen', o: ['Yuji Itadori', 'Megumi Fushiguro', 'Nobara Kugisaki'] },
+    { id: 'L11', l: 2, s: 'Tokyo Ghoul', o: ['Ken Kaneki', 'Touka Kirishima', 'Hide Nagachika'] },
+    { id: 'L12', l: 3, s: 'Monster', o: ['Kenzo Tenma', 'Johan Liebert', 'Nina Fortner'] },
+    { id: 'L13', l: 3, s: 'Solo Leveling', o: ['Sung Jin-Woo', 'Cha Hae-In', 'Baek Yoon-ho'] },
+    { id: 'L14', l: 3, s: 'Vinland Saga', o: ['Thorfinn', 'Askeladd', 'Ketil'] },
+    { id: 'C1', l: 1, q: { en: 'What type is Pikachu in Pokémon?', dr: 'شنو هو نوع Pikachu فـ Pokémon؟', ar: 'ما نوع Pikachu في Pokémon؟', fr: 'Quel est le type de Pikachu dans Pokémon ?' }, o: ['Electric', 'Water', 'Fire'] },
+    { id: 'C2', l: 1, q: { en: "What is Naruto's village called?", dr: 'شنو هي القرية ديال Naruto؟', ar: 'ما اسم قرية Naruto؟', fr: 'Comment s’appelle le village de Naruto ?' }, o: ['Hidden Leaf', 'Hidden Sand', 'Hidden Mist'] },
+    { id: 'C3', l: 2, q: { en: 'Who directed Spirited Away?', dr: 'شكون هو المخرج ديال Spirited Away؟', ar: 'من أخرج فيلم Spirited Away؟', fr: 'Qui a réalisé Le Voyage de Chihiro ?' }, o: ['Hayao Miyazaki', 'Makoto Shinkai', 'Osamu Tezuka'] },
+    { id: 'C4', l: 2, q: { en: "Who is Tanjiro's sister in Demon Slayer?", dr: 'شكون هي أخت Tanjiro فـ Demon Slayer؟', ar: 'من هي أخت Tanjiro في Demon Slayer؟', fr: 'Qui est la sœur de Tanjiro dans Demon Slayer ?' }, o: ['Nezuko', 'Shinobu', 'Mitsuri'] },
+    { id: 'C5', l: 3, q: { en: "What is Eren's Titan form called?", dr: 'شنو هو اسم شكل Eren ديال التيتان؟', ar: 'ما اسم هيئة إيرين التيتانية؟', fr: 'Comment s’appelle la forme Titan d’Eren ?' }, o: ['Attack Titan', 'Colossal Titan', 'Armored Titan'] },
+    { id: 'C6', l: 3, q: { en: 'Which Shinigami drops the Death Note into the human world?', dr: 'شكون هو الشينيغامي اللي كيرمي Death Note لعالم البشر؟', ar: 'أي شينيغامي يُسقط دفتر الموت إلى عالم البشر؟', fr: 'Quel Shinigami laisse tomber le Death Note dans le monde humain ?' }, o: ['Ryuk', 'Rem', 'Gelus'] },
+    { id: 'C7', l: 3, q: { en: 'What is the name of the Straw Hats’ ship?', dr: 'شنو هو سميت الباتيو ديال Straw Hats؟', ar: 'ما اسم سفينة قبعة القش؟', fr: 'Comment s’appelle le navire des Chapeau de paille ?' }, o: ['Thousand Sunny', 'Going Merry', 'Red Force'] },
+    { id: 'C8', l: 4, q: { en: 'Which tailed beast is sealed inside Naruto?', dr: 'شنو هو الوحش ذو الذيول اللي متسجن فـ Naruto؟', ar: 'أي الوحوش ذات الذيول مختوم داخل Naruto؟', fr: 'Quelle bête à queues est scellée dans Naruto ?' }, o: ['Kurama', 'Shukaku', 'Matatabi'] },
+    { id: 'C9', l: 4, q: { en: "What is Ichigo's Zanpakuto called?", dr: 'شنو هو اسم السيف ديال Ichigo؟', ar: 'ما اسم زانباكتو إيتشيغو؟', fr: 'Comment s’appelle le Zanpakuto d’Ichigo ?' }, o: ['Zangetsu', 'Tensa', 'Senbonzakura'] },
+    { id: 'C10', l: 4, q: { en: "What is All Might's Quirk?", dr: 'شنو هو الكويرك ديال All Might؟', ar: 'ما هي قدرة All Might الخاصة (Quirk)؟', fr: 'Quel est le Quirk d’All Might ?' }, o: ['One For All', 'Full Cowling', 'Blackwhip'] },
+    { id: 'C11', l: 4, q: { en: 'Who is Gon’s father?', dr: 'شكون هو بابا Gon؟', ar: 'من هو والد Gon؟', fr: 'Qui est le père de Gon ?' }, o: ['Ging Freecss', 'Kite', 'Netero'] },
+    { id: 'C12', l: 5, q: { en: "What is Gojo's innate technique?", dr: 'شنو هي التقنية الفطرية ديال Gojo؟', ar: 'ما التقنية الفطرية لـ Gojo؟', fr: 'Quelle est la technique innée de Gojo ?' }, o: ['Limitless', 'Ten Shadows', 'Cursed Speech'] },
+    { id: 'C13', l: 5, q: { en: "What is L's real name?", dr: 'شنو هو الاسم الحقيقي ديال L؟', ar: 'ما اسم L الحقيقي؟', fr: 'Quel est le vrai nom de L ?' }, o: ['L Lawliet', 'Near', 'Mello'] }
+  ];
+  var MILE = { 5: 100, 10: 200, 20: 400, 30: 800 };
+
+  var lang = 'en', screen = 'start', db = null, uid = null, me = null, cur = -1, timer = null;
+  var answered = false, revealK = null, fbFn = null, startT = 0, durMs = 12000, curOpts = [], curAns = 0;
+  var lbPeriod = 'all', pendingSave = Promise.resolve();
+  var box = document.getElementById('qbox');
+
+  function T(k) { var a = L[lang] || {}, b = X[lang] || {}; return a[k] || b[k] || L.en[k] || X.en[k] || k; }
+  function use(n) { return (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null); }
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]);
+  }
+  function todayKeys() {
+    var d = Date.now();
+    return { day: new Date(d).toISOString().slice(0, 10), week: String(Math.floor((d / 86400000 + 4) / 7)) };
+  }
+  function tierOf(lv) { return lv <= 1 ? 1 : lv <= 5 ? 2 : lv <= 10 ? 3 : lv <= 20 ? 4 : 5; }
+  function timeLimit() { return Math.max(5, 12 - (me.level - 1)); }
+  function blank() {
+    return { name: '', level: 1, hearts: 3, streak: 0, runScore: 0, runCorrect: 0, runWon: false, runStarted: false, best: 0, totalScore: 0, wins: 0, highest: 1, correctAll: 0, answered: [], dayKey: '', dayScore: 0, weekKey: '', weekScore: 0 };
+  }
+  function qText(item) { return item.q ? item.q[lang] : LEAD[lang].replace('{s}', item.s); }
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function beep(f, dur) {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      beep.c = beep.c || new A();
+      var o = beep.c.createOscillator(), g = beep.c.createGain();
+      o.frequency.value = f; g.gain.value = 0.08;
+      o.connect(g); g.connect(beep.c.destination); o.start(); o.stop(beep.c.currentTime + dur);
+    } catch (e) {}
+  }
+  function addScore(p) {
+    var k = todayKeys();
+    if (me.dayKey !== k.day) { me.dayKey = k.day; me.dayScore = 0; }
+    if (me.weekKey !== k.week) { me.weekKey = k.week; me.weekScore = 0; }
+    me.dayScore += p; me.weekScore += p; me.totalScore += p; me.runScore += p;
+  }
+  function pick() {
+    var tier = tierOf(me.level), used = {}, i;
+    me.answered.forEach(function (id) { used[id] = true; });
+    function pool(fn) { var r = []; QB.forEach(function (q, j) { if (j !== cur && !used[q.id] && fn(q)) r.push(j); }); return r; }
+    var p = pool(function (q) { return q.l === tier; });
+    if (!p.length) p = pool(function (q) { return q.l <= tier; });
+    if (!p.length) p = pool(function () { return true; });
+    if (!p.length) { me.answered = []; toast(T('exhausted')); p = pool(function () { return true; }); }
+    return p[Math.floor(Math.random() * p.length)];
+  }
+
+  function hudHTML() {
+    return '<span>' + '❤️'.repeat(me.hearts) + '🖤'.repeat(3 - me.hearts) + '</span>' +
+      '<span>' + T('score') + ': ' + me.runScore + '</span>' +
+      '<span>' + T('streak') + ': ' + me.streak + ' 🔥</span>' +
+      '<span>' + T('level') + ' ' + me.level + '</span>';
+  }
+  function drawStats() {
+    if (!me) return;
+    var items = [[T('stTotal'), me.totalScore], [T('stLevel'), me.level], [T('stStreak'), me.streak], [T('stBest'), me.best], [T('stCorrect'), me.correctAll], [T('stWins'), me.wins], [T('stTop'), me.highest]];
+    document.getElementById('stats').innerHTML = items.map(function (p) {
+      return '<div class="stat"><b>' + p[1] + '</b><span>' + p[0] + '</span></div>';
+    }).join('');
+  }
+
+  function ask() {
+    cur = pick(); answered = false; revealK = null; fbFn = null;
+    var item = QB[cur], order = item.o.map(function (t, k) { return k; });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+    curOpts = order.map(function (k) { return item.o[k]; });
+    curAns = order.indexOf(0);
+    startT = Date.now(); durMs = timeLimit() * 1000;
+    clearInterval(timer); timer = setInterval(tick, 100);
+    screen = 'play'; drawQ();
+  }
+  function tick() {
+    if (answered) return;
+    var p = Math.max(0, 1 - (Date.now() - startT) / durMs);
+    var bar = document.getElementById('tbar');
+    if (bar) bar.style.width = (p * 100) + '%';
+    if (p <= 0) answer(-1);
+  }
+  function drawQ() {
+    var p = answered ? 0 : Math.max(0, 1 - (Date.now() - startT) / durMs);
+    var num = answered ? me.answered.length : me.answered.length + 1;
+    var opts = curOpts.map(function (t, k) {
+      var cls = '';
+      if (answered) { if (k === curAns) cls = ' class="ok"'; else if (k === revealK) cls = ' class="no"'; }
+      return '<button data-k="' + k + '"' + cls + (answered ? ' disabled' : '') + '>' + t + '</button>';
+    }).join('');
+    box.innerHTML = '<div class="hud">' + hudHTML() + '</div>' +
+      '<p class="count">' + T('question') + ' ' + num + '</p>' +
+      '<h3>' + qText(QB[cur]) + '</h3>' +
+      (answered ? '' : '<div class="bar"><i id="tbar" style="width:' + (p * 100) + '%"></i></div>') +
+      '<div class="opts">' + opts + '</div>' +
+      '<div class="fb" id="fb" aria-live="polite">' + (fbFn ? fbFn() : '') + '</div>' +
+      (answered ? '<button class="next" id="nx">' + T('nextQ') + '</button>' : '');
+    if (!answered) {
+      box.querySelectorAll('.opts button').forEach(function (b) {
+        b.onclick = function () { answer(+b.getAttribute('data-k')); };
+      });
+    } else {
+      document.getElementById('nx').onclick = ask;
+    }
+  }
+
+  function answer(k) {
+    if (answered || !me) return;
+    answered = true; clearInterval(timer);
+    var item = QB[cur], correctText = curOpts[curAns], prevBest = me.best;
+    me.answered.push(item.id); revealK = k;
+    if (k === curAns) {
+      me.streak++; me.correctAll++; me.runCorrect++;
+      var pts = 10 * item.l + me.streak * 5;
+      if (me.runCorrect % 5 === 0 && me.level < 30) {
+        me.level++;
+        if (MILE[me.level]) { pts += MILE[me.level]; setTimeout(function () { toast(T('milestone') + MILE[me.level]); }, 300); }
+      }
+      if (me.level > me.highest) me.highest = me.level;
+      if (me.level >= 5 && !me.runWon) { me.runWon = true; me.wins++; }
+      addScore(pts);
+      var newRecord = me.runScore > me.best;
+      if (newRecord) me.best = me.runScore;
+      fbFn = function () { return T('ok') + ' +' + pts; };
+      beep(660, 0.12);
+      if (newRecord && prevBest > 0) setTimeout(function () { toast(T('record')); }, 900);
+    } else {
+      me.streak = 0; me.hearts--;
+      fbFn = function () { return (k < 0 ? T('timeout') + ' ' : '') + T('no') + ' ' + correctText; };
+      beep(180, 0.25);
+    }
+    drawQ(); drawStats(); persist();
+    if (me.hearts <= 0) setTimeout(gameOver, 1400);
+  }
+
+  function persist() {
+    if (!db || !uid || !me) return pendingSave;
+    var snap = JSON.parse(JSON.stringify(me));
+    snap.answered = snap.answered.slice(-2000);
+    var pub = { name: me.name || 'Guest', total: me.totalScore, best: me.best, highest: me.highest, wins: me.wins, correctAll: me.correctAll, dayKey: me.dayKey, dayScore: me.dayScore, weekKey: me.weekKey, weekScore: me.weekScore, updated: Date.now() };
+    pendingSave = pendingSave.then(function () {
+      return db.doc('data/users/' + uid + '/progress').set(snap).then(function () {
+        return db.doc('players/' + uid).set(pub);
+      });
+    }).catch(function () { toast(T('saveErr')); });
+    return pendingSave;
+  }
+
+  function reset() {
+    me.hearts = 3; me.streak = 0; me.runScore = 0; me.level = 1; me.runCorrect = 0; me.runWon = false; me.runStarted = true;
+    drawStats(); persist(); ask();
+  }
+  function drawOver() {
+    screen = 'over';
+    box.innerHTML = '<h3>' + T('overH') + '</h3><p>' + T('score') + ': ' + me.runScore + '</p><p>' + T('level') + ': ' + me.level + '</p><p>' + T('overBest') + ': ' + me.best + '</p><button class="next" id="again">' + T('again') + '</button>';
+    document.getElementById('again').onclick = reset;
+  }
+  function gameOver() {
+    clearInterval(timer); drawOver();
+    persist().then(loadBoard);
+  }
+  function drawStart() {
+    screen = 'start';
+    var needName = !!(db && uid) && !me.name;
+    box.innerHTML = '<h3>' + T('startH') + '</h3><p>' + T('startP') + '</p>' +
+      (needName ? '<input id="nmin" class="nmin" maxlength="16" placeholder="' + T('pickName') + '" aria-label="' + T('pickName') + '"><p class="hint">' + T('nameHint') + '</p>' : '') +
+      (!db ? '<p class="hint">' + T('signin') + '</p>' : '') +
+      '<button class="next" id="go">' + T('startBtn') + '</button>';
+    document.getElementById('go').onclick = function () {
+      if (needName) {
+        var v = (document.getElementById('nmin').value || '').trim();
+        if (v.length < 2) { toast(T('nameHint')); return; }
+        me.name = v;
+      }
+      reset();
+    };
+  }
+
+  async function loadBoard() {
+    var list = document.getElementById('lbList'), info = document.getElementById('lbMe');
+    list.textContent = '';
+    if (!db) { info.textContent = T('signin'); return; }
+    var k = todayKeys(), field = { all: 'total', week: 'weekScore', day: 'dayScore' }[lbPeriod];
+    function scoped(c) {
+      if (lbPeriod === 'day') return c.where('dayKey', '==', k.day);
+      if (lbPeriod === 'week') return c.where('weekKey', '==', k.week);
+      return c;
+    }
+    var base = db.collection('players');
+    try {
+      var snap = await withTimeout(scoped(base).orderBy(field, 'desc').limit(100).get(), 10000);
+      if (snap.empty) { info.textContent = T('noPlayers'); return; }
+      snap.docs.forEach(function (d, i) {
+        var v = d.data() || {}, sc = v[field] || 0;
+        var li = document.createElement('li');
+        if (i < 3) li.className = 'm' + (i + 1);
+        if (uid && d.id === uid) li.classList.add('me');
+        [['rk', '#' + (i + 1)], ['av', String(v.name || '?').charAt(0)], ['nm', v.name || 'Guest'], ['pt', sc], ['wn', v.wins || 0]].forEach(function (c) {
+          var s = document.createElement('span'); s.className = c[0]; s.textContent = c[1]; li.appendChild(s);
+        });
+        list.appendChild(li);
+      });
+      var mine = lbPeriod === 'all' ? me.totalScore : lbPeriod === 'week' ? (me.weekKey === k.week ? me.weekScore : 0) : (me.dayKey === k.day ? me.dayScore : 0);
+      if (!uid || mine <= 0) { info.textContent = T('noRecord'); return; }
+      var above = await withTimeout(scoped(base).where(field, '>', mine).get(), 10000);
+      info.textContent = T('yourRank') + ': #' + (above.size + 1) + ' · ' + mine + ' ' + T('points');
+    } catch (e) {
+      info.textContent = '—';
+    }
+  }
+
+  function applyStatic() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', T(el.getAttribute('data-i18n-ph'))); });
+    var rtl = (lang === 'ar' || lang === 'dr');
+    document.documentElement.lang = lang === 'dr' ? 'ar-MA' : lang;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === lbPeriod)); });
+  }
+  function setLang(l) {
+    lang = l; applyStatic(); document.dispatchEvent(new Event('langchange'));
+    if (!me) return;
+    drawStats();
+    if (screen === 'play') drawQ(); else if (screen === 'over') drawOver(); else if (screen === 'start') drawStart();
+    loadBoard();
+  }
+
+  function withUser(p) { return p; }
+  async function init() {
+    var d = null, u = null, id = null;
+    try {
+      d = await withTimeout(use('db'), 10000);
+      u = await withTimeout(use('user'), 10000);
+      if (u) id = await withTimeout(u.id(), 10000);
+    } catch (e) {}
+    db = d || null;
+    uid = (db && id) || null;
+    me = blank();
+    if (db && uid) {
+      try {
+        var s = await withTimeout(db.doc('data/users/' + uid + '/progress').get(), 10000);
+        if (s.exists) me = Object.assign(blank(), JSON.parse(JSON.stringify(s.data())));
+      } catch (e) {}
+    }
+    drawStats();
+    if (me.runStarted && me.hearts > 0) ask(); else drawStart();
+    loadBoard();
+    startCommunity();
+  }
+
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.onclick = function () { setLang(b.getAttribute('data-lang')); };
+  });
+  document.querySelectorAll('#tabs button').forEach(function (b) {
+    b.onclick = function () { lbPeriod = b.getAttribute('data-p'); applyStatic(); loadBoard(); };
+  });
+  document.getElementById('signup').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = this.querySelector('button');
+    btn.textContent = 'You are on the list';
+    this.reset();
+  };
+
+  var Y = {
+    en: { cNav: 'Otaku community 🤝', cH: 'Otaku community 🤝', cP: 'Posts, live chat and recommendations from fans', aiNav: 'Otaku AI 🤖', aiH: 'Otaku AI 🤖', aiP: 'Ask for anime, manhwa, manga or game picks', catAll: 'All', catAnime: 'Anime', catManga: 'Manga', catManhwa: 'Manhwa', catGaming: 'Gaming', catTheories: 'Anime Theories', catRec: 'Recommendations', searchPh: 'Search discussions…', titlePh: 'Title', bodyPh: 'Share your thoughts…', publish: 'Publish', comment: 'Comment', reply: 'Reply', like: 'Like', noPosts: 'No posts yet. Start the first discussion!', chatH: 'Live chat', chatPh: 'Say something…', send: 'Send', aiPh: 'e.g. Recommend a manhwa like Solo Leveling', aiSend: 'Send', aiWelcome: 'Hi! Tell me what you like, what you have already watched, and what mood you want. I will ask if I need more details.', aiOff: 'Otaku AI is not available in this view right now.', aiErr: 'Something went wrong. Please try again.', notifSome: '🔔 New replies to your posts:', notifNone: 'No new replies', signinC: 'Sign in to post, comment, like and chat.', shortPost: 'Title and text need at least 3 characters.', posted: 'Posted! 🎉', sendErr: 'Could not send. Please try again.' },
+    dr: { cNav: 'مجتمع الأوتاكو 🤝', cH: 'مجتمع الأوتاكو 🤝', cP: 'بوستات، شات مباشر، وتوصيات من الفانز', aiNav: 'Otaku AI 🤖', aiH: 'Otaku AI 🤖', aiP: 'قول ليا شنو بغيتي من أنمي ولا مانهوا ولا مانغا ولا لعبة', catAll: 'الكل', catAnime: 'أنمي', catManga: 'مانغا', catManhwa: 'مانهوا', catGaming: 'ألعاب', catTheories: 'نظريات الأنمي', catRec: 'توصيات', searchPh: 'قلب على النقاشات…', titlePh: 'العنوان', bodyPh: 'قول شنو فكرتك…', publish: 'نشر', comment: 'تعليق', reply: 'رد', like: 'إعجاب', noPosts: 'ما كاينش بوستات بعد. بدا أول نقاش!', chatH: 'الشات مباشر', chatPh: 'كتب شي حاجة…', send: 'صيفط', aiPh: 'مثلا: بغيت مانهوا بحال Solo Leveling', aiSend: 'صيفط', aiWelcome: 'مرحبا! قول ليا شنو كتحب، شنو شفتي، وشنو المود اللي بغيتي. غنسولك إلا خصني تفاصيل.', aiOff: 'Otaku AI ماشي متوفر دابا.', aiErr: 'وقع شي مشكل. عاود جرب.', notifSome: '🔔 ردود جديدة على البوستات ديالك:', notifNone: 'ماكاين تا رد جديد', signinC: 'سجل الدخول باش تنشر وتعلق وتعجب وتدردش.', shortPost: 'العنوان والنص خاصهم يكونو 3 حروف على الأقل.', posted: 'تنشر! 🎉', sendErr: 'ما تصيفطش، عاود جرب.' },
+    ar: { cNav: 'مجتمع الأوتاكو 🤝', cH: 'مجتمع الأوتاكو 🤝', cP: 'منشورات ودردشة مباشرة وتوصيات من عشاق الأنمي', aiNav: 'Otaku AI 🤖', aiH: 'Otaku AI 🤖', aiP: 'اطلب توصيات أنمي ومانهوا ومانغا وألعاب', catAll: 'الكل', catAnime: 'أنمي', catManga: 'مانغا', catManhwa: 'مانهوا', catGaming: 'ألعاب', catTheories: 'نظريات الأنمي', catRec: 'توصيات', searchPh: 'ابحث في النقاشات…', titlePh: 'العنوان', bodyPh: 'شارك أفكارك…', publish: 'نشر', comment: 'تعليق', reply: 'رد', like: 'إعجاب', noPosts: 'لا توجد منشورات بعد. ابدأ أول نقاش!', chatH: 'دردشة مباشرة', chatPh: 'اكتب رسالة…', send: 'إرسال', aiPh: 'مثال: اقترح مانهوا مثل Solo Leveling', aiSend: 'إرسال', aiWelcome: 'مرحبا! أخبرني بما تحب، وما شاهدته، والمزاج الذي تريده. سأسألك إذا احتجت تفاصيل أكثر.', aiOff: 'Otaku AI غير متاح في هذا العرض حاليا.', aiErr: 'حدث خطأ. حاول مرة أخرى.', notifSome: '🔔 ردود جديدة على منشوراتك:', notifNone: 'لا توجد ردود جديدة', signinC: 'سجّل الدخول للنشر والتعليق والإعجاب والدردشة.', shortPost: 'العنوان والنص يجب أن يكونا 3 أحرف على الأقل.', posted: 'تم النشر! 🎉', sendErr: 'تعذّر الإرسال، حاول مرة أخرى.' },
+    fr: { cNav: 'Communauté otaku 🤝', cH: 'Communauté otaku 🤝', cP: 'Posts, chat en direct et recommandations des fans', aiNav: 'Otaku AI 🤖', aiH: 'Otaku AI 🤖', aiP: 'Demandez des conseils anime, manhwa, manga ou jeux', catAll: 'Tout', catAnime: 'Anime', catManga: 'Manga', catManhwa: 'Manhwa', catGaming: 'Jeux', catTheories: 'Théories anime', catRec: 'Recommandations', searchPh: 'Rechercher des discussions…', titlePh: 'Titre', bodyPh: 'Partagez vos idées…', publish: 'Publier', comment: 'Commenter', reply: 'Répondre', like: 'J’aime', noPosts: 'Pas encore de posts. Lancez la première discussion !', chatH: 'Chat en direct', chatPh: 'Écrivez un message…', send: 'Envoyer', aiPh: 'ex. Recommande-moi un manhwa comme Solo Leveling', aiSend: 'Envoyer', aiWelcome: 'Salut ! Dites-moi ce que vous aimez, ce que vous avez déjà vu et l’ambiance recherchée. Je poserai des questions si besoin.', aiOff: 'Otaku AI n’est pas disponible dans cette vue pour le moment.', aiErr: 'Une erreur est survenue. Réessayez.', notifSome: '🔔 Nouvelles réponses à vos posts :', notifNone: 'Aucune nouvelle réponse', signinC: 'Connectez-vous pour publier, commenter, aimer et chatter.', shortPost: 'Le titre et le texte doivent faire au moins 3 caractères.', posted: 'Publié ! 🎉', sendErr: 'Envoi impossible, réessayez.' }
+  };
+  Object.keys(Y).forEach(function (l) { X[l] = Object.assign(X[l] || {}, Y[l]); });
+
+  var CAT_KEY = { anime: 'catAnime', manga: 'catManga', manhwa: 'catManhwa', gaming: 'catGaming', theories: 'catTheories', recs: 'catRec' };
+  var SYS = 'You are Otaku AI, a highly knowledgeable personal assistant for anime, manga, manhwa, and Roblox and PC games. Reply in the language the user writes in (Arabic, Moroccan Darija, French or English). If the request is unclear, ask one short clarifying question. Give personalized picks and briefly explain why each one matches. Never recommend titles the user says they have already watched. Offer useful alternatives. Only state episode counts, chapter counts, genres or release facts when you are confident; otherwise say you are not sure and suggest checking the official source. Never invent titles or facts. Keep answers concise.';
+  var posts = [], comments = [], chatMsgs = [], aiHist = [];
+  var cat = 'all', cq = '', openPost = null, replyTarget = '', lastSeen = 0, chatRoom = 'anime', chatUnsub = null;
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function ago(t) { var m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd'; }
+  function avBg(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return 'linear-gradient(135deg, hsl(' + h + ',80%,72%), hsl(' + ((h + 60) % 360) + ',70%,55%))'; }
+  function avatar(name, key) { var a = el('span', 'cav', String(name || '?').charAt(0)); a.style.background = avBg(key || name); return a; }
+  function likeCount(p) { var l = p.likes || {}; return Object.keys(l).filter(function (k) { return l[k]; }).length; }
+
+  function renderPosts() {
+    var list = document.getElementById('postList'); list.textContent = '';
+    if (!db) { list.textContent = T('signinC'); return; }
+    var q = cq.trim().toLowerCase();
+    var rows = posts.filter(function (p) {
+      return (cat === 'all' || p.cat === cat) && (!q || ((p.title || '') + ' ' + (p.body || '')).toLowerCase().indexOf(q) > -1);
+    });
+    if (!rows.length) { list.textContent = T('noPosts'); return; }
+    rows.forEach(function (p) { list.appendChild(postCard(p)); });
+  }
+  function postCard(p) {
+    var card = el('article', 'pcard'), head = el('div', 'phead');
+    head.appendChild(avatar(p.name, p.uid));
+    head.appendChild(el('b', '', p.name || 'Member'));
+    head.appendChild(el('span', 'ctag', T(CAT_KEY[p.cat] || 'catAll')));
+    head.appendChild(el('span', 'ago', ago(p.created || Date.now())));
+    card.appendChild(head);
+    card.appendChild(el('h4', '', p.title || ''));
+    card.appendChild(el('p', 'pbody', p.body || ''));
+    var acts = el('div', 'acts'), liked = !!(uid && p.likes && p.likes[uid]);
+    var lb = el('button', '', (liked ? '❤️ ' : '🤍 ') + T('like') + ' ' + likeCount(p));
+    lb.type = 'button'; lb.onclick = function () { toggleLike(p); };
+    var cb = el('button', '', T('comment') + ' (' + comments.filter(function (c) { return c.postId === p.id; }).length + ')');
+    cb.type = 'button'; cb.onclick = function () { openPost = openPost === p.id ? null : p.id; replyTarget = ''; renderPosts(); };
+    acts.appendChild(lb); acts.appendChild(cb); card.appendChild(acts);
+    if (openPost === p.id) card.appendChild(commentsBox(p));
+    return card;
+  }
+  function commentsBox(p) {
+    var box2 = el('div', 'cbox'), ordered = comments.slice().reverse();
+    ordered.filter(function (c) { return c.postId === p.id && !c.parentId; }).forEach(function (c) {
+      var item = el('div', 'citem');
+      item.appendChild(el('b', '', c.name || 'Member'));
+      item.appendChild(el('span', '', ' ' + (c.body || '')));
+      var rb = el('button', 'rb', T('reply')); rb.type = 'button';
+      rb.onclick = function () { replyTarget = c.id; renderPosts(); };
+      item.appendChild(rb);
+      box2.appendChild(item);
+      ordered.filter(function (r) { return r.parentId === c.id; }).forEach(function (r) {
+        var rep = el('div', 'citem reply');
+        rep.appendChild(el('b', '', r.name || 'Member'));
+        rep.appendChild(el('span', '', ' ' + (r.body || '')));
+        box2.appendChild(rep);
+      });
+    });
+    var f = el('form', 'cform'), inp = el('input');
+    inp.maxLength = 500; inp.placeholder = replyTarget ? T('reply') : T('comment');
+    var b = el('button', '', T('send')); b.type = 'submit';
+    f.appendChild(inp); f.appendChild(b);
+    f.onsubmit = function (e) { e.preventDefault(); addComment(p, inp.value, replyTarget); inp.value = ''; replyTarget = ''; };
+    box2.appendChild(f);
+    return box2;
+  }
+  function addComment(p, text, parent) {
+    text = (text || '').trim();
+    if (!text) return;
+    if (!db || !uid) { toast(T('signinC')); return; }
+    db.collection('comments').add({ postId: p.id, parentId: parent || '', body: text.slice(0, 500), name: (me && me.name) || 'Member', uid: uid, postAuthor: p.uid || '', created: Date.now() })
+      .catch(function () { toast(T('sendErr')); });
+  }
+  function toggleLike(p) {
+    if (!db || !uid) { toast(T('signinC')); return; }
+    var liked = !!(p.likes && p.likes[uid]);
+    var upd = {}; upd[uid] = !liked;
+    db.doc('posts/' + p.id).update({ likes: upd }).catch(function () { toast(T('sendErr')); });
+  }
+
+  function renderNotif() {
+    var n = document.getElementById('notif');
+    if (!uid) { n.textContent = ''; n.onclick = null; return; }
+    var unread = comments.filter(function (c) { return c.postAuthor === uid && c.uid !== uid && (c.created || 0) > lastSeen; });
+    if (!unread.length) { n.textContent = T('notifNone'); n.onclick = null; return; }
+    n.textContent = T('notifSome') + ' ' + unread.length;
+    n.onclick = function () {
+      lastSeen = Date.now();
+      try { localStorage.setItem('otakuSeen', String(lastSeen)); } catch (e) {}
+      renderNotif();
+    };
+  }
+
+  function renderChat() {
+    var l = document.getElementById('chatLog'); l.textContent = '';
+    chatMsgs.forEach(function (m) {
+      var r = el('div', 'cmsg');
+      r.appendChild(el('b', '', (m.name || 'Member') + ': '));
+      r.appendChild(el('span', '', m.body || ''));
+      l.appendChild(r);
+    });
+    l.scrollTop = l.scrollHeight;
+  }
+  function subChat() {
+    if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+    chatMsgs = []; renderChat();
+    if (!db) return;
+    chatUnsub = db.collection('chat').where('room', '==', chatRoom).orderBy('created', 'desc').limit(60).onSnapshot(function (s) {
+      chatMsgs = s.docs.map(function (d) { return d.data(); }).reverse();
+      renderChat();
+    }, function () {});
+  }
+
+  function renderAI() {
+    var log = document.getElementById('aiLog'); log.textContent = '';
+    if (!aiHist.length) log.appendChild(el('p', 'ai-msg bot', T('aiWelcome')));
+    aiHist.forEach(function (m) { log.appendChild(el('p', 'ai-msg ' + (m.role === 'user' ? 'me' : 'bot'), m.content)); });
+    log.scrollTop = log.scrollHeight;
+  }
+  async function askAI(text) {
+    aiHist.push({ role: 'user', content: text }); renderAI();
+    var btn = document.getElementById('aiSend'); btn.disabled = true;
+    try {
+      var s = await withTimeout(use('sample'), 10000);
+      if (!s) { aiHist.push({ role: 'assistant', content: T('aiOff') }); }
+      else {
+        var recent = aiHist.slice(-14);
+        if (recent[0].role !== 'user') recent = recent.slice(1);
+        var msgs = recent.map(function (m, i) { return { role: m.role, content: i === 0 ? SYS + '\n\n' + m.content : m.content }; });
+        var res = await s(msgs, { modelTier: 'default' });
+        aiHist.push({ role: 'assistant', content: (res && res.text) || T('aiErr') });
+      }
+    } catch (e) {
+      aiHist.push({ role: 'assistant', content: T('aiErr') });
+    }
+    btn.disabled = false; renderAI();
+  }
+
+  function startCommunity() {
+    try { lastSeen = Number(localStorage.getItem('otakuSeen') || 0); } catch (e) {}
+    if (db) {
+      db.collection('posts').orderBy('created', 'desc').limit(100).onSnapshot(function (s) {
+        posts = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); renderPosts();
+      }, function () {});
+      db.collection('comments').orderBy('created', 'desc').limit(500).onSnapshot(function (s) {
+        comments = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); renderPosts(); renderNotif();
+      }, function () {});
+      subChat();
+    }
+    renderPosts(); renderChat(); renderNotif();
+  }
+
+  document.querySelectorAll('#cats button').forEach(function (b) {
+    b.onclick = function () {
+      cat = b.getAttribute('data-cat');
+      document.querySelectorAll('#cats button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderPosts();
+    };
+  });
+  document.getElementById('cSearch').oninput = function () { cq = this.value; renderPosts(); };
+  document.getElementById('pform').onsubmit = function (e) {
+    e.preventDefault();
+    var t = document.getElementById('pTitle').value.trim(), b = document.getElementById('pBody').value.trim();
+    if (t.length < 3 || b.length < 3) { toast(T('shortPost')); return; }
+    if (!db || !uid) { toast(T('signinC')); return; }
+    db.collection('posts').add({ cat: document.getElementById('pCat').value, title: t.slice(0, 120), body: b.slice(0, 4000), name: (me && me.name) || 'Member', uid: uid, likes: {}, created: Date.now() })
+      .then(function () { document.getElementById('pTitle').value = ''; document.getElementById('pBody').value = ''; toast(T('posted')); })
+      .catch(function () { toast(T('sendErr')); });
+  };
+  document.getElementById('chatRoom').onchange = function () { chatRoom = this.value; subChat(); };
+  document.getElementById('chatForm').onsubmit = function (e) {
+    e.preventDefault();
+    var inp = document.getElementById('chatIn'), t = inp.value.trim();
+    if (!t) return;
+    if (!db || !uid) { toast(T('signinC')); return; }
+    inp.value = '';
+    db.collection('chat').add({ room: chatRoom, body: t.slice(0, 300), name: (me && me.name) || 'Member', uid: uid, created: Date.now() })
+      .catch(function () { toast(T('sendErr')); });
+  };
+  document.getElementById('aiForm').onsubmit = function (e) {
+    e.preventDefault();
+    var i = document.getElementById('aiIn'), t = i.value.trim();
+    if (!t) return;
+    i.value = ''; askAI(t);
+  };
+  document.addEventListener('langchange', function () { renderPosts(); renderChat(); renderNotif(); renderAI(); });
+  renderAI();
+
+  var Z = {
+    en: { capH: 'Prove you are human', capP: 'Three trials stand between you and the gate.', capSec: 'Human check 🛡️', capSecP: 'Posting, commenting and chat ask you to pass this trial first.', capBtn: 'Begin the trial', capGo: 'Confront the trial', capRound: 'Trial', capOf: 'of', cancel: 'Retreat', r1: 'The Trial of Emotion', q1: 'Select every face gripped by SHOCK or FEAR', r2: 'The Trial of Stillness', q2: 'Select the one who remains perfectly CALM', r3: 'The Trial of Greed', q3: 'Select the scene where GREED takes over', fail: 'The gate rejects you! The trial begins again…', pass: 'Human confirmed. The gate opens. 🔓', gateMsg: 'Pass the trial to continue', noSel: 'Choose at least one image.' },
+    dr: { capH: 'ثبت راسك بلي نتا إنسان', capP: 'ثلاث تحديات بيناتك وبين البوابة.', capSec: 'تحقق بشري 🛡️', capSecP: 'النشر والتعليق والشات كيطلبو منك تعدي هاد التحدي الأول.', capBtn: 'بدا التحدي', capGo: 'واجه التحدي', capRound: 'تحدي', capOf: 'من', cancel: 'ارجع', r1: 'تحدي المشاعر', q1: 'اختار كل وجه مرعوب أو مصدوم', r2: 'تحدي الهدوء', q2: 'اختار اللي باقي هادي بزاف', r3: 'تحدي الطمع', q3: 'اختار المشهد اللي الطمع سيطر عليه', fail: 'البوابة رفضتك! التحدي بدا من جديد…', pass: 'تأكد أنك إنسان. البوابة تحلات. 🔓', gateMsg: 'عدي التحدي باش تكمل', noSel: 'اختار على الأقل صورة وحدة.' },
+    ar: { capH: 'أثبت أنك إنسان', capP: 'ثلاثة اختبارات تفصلك عن البوابة.', capSec: 'التحقق البشري 🛡️', capSecP: 'النشر والتعليق والدردشة تتطلب اجتياز هذا الاختبار أولا.', capBtn: 'ابدأ الاختبار', capGo: 'واجه الاختبار', capRound: 'اختبار', capOf: 'من', cancel: 'تراجع', r1: 'اختبار المشاعر', q1: 'اختر كل وجه يسيطر عليه الذعر أو الصدمة', r2: 'اختبار السكون', q2: 'اختر الشخصية الوحيدة التي تبقى هادئة تماما', r3: 'اختبار الجشع', q3: 'اختر المشهد الذي يسيطر عليه الجشع', fail: 'رفضتك البوابة! يبدأ الاختبار من جديد…', pass: 'تم التحقق. انفتحت البوابة. 🔓', gateMsg: 'اجتز الاختبار للمتابعة', noSel: 'اختر صورة واحدة على الأقل.' },
+    fr: { capH: 'Prouvez que vous êtes humain', capP: 'Trois épreuves vous séparent de la porte.', capSec: 'Vérification humaine 🛡️', capSecP: 'Publier, commenter et chatter demande de réussir cette épreuve.', capBtn: 'Commencer l’épreuve', capGo: 'Affronter l’épreuve', capRound: 'Épreuve', capOf: 'sur', cancel: 'Reculer', r1: 'L’épreuve de l’émotion', q1: 'Sélectionnez chaque visage saisi par la PEUR ou le CHOC', r2: 'L’épreuve du calme', q2: 'Sélectionnez celui qui reste parfaitement CALME', r3: 'L’épreuve de l’avidité', q3: 'Sélectionnez la scène où l’AVIDITÉ prend le dessus', fail: 'La porte vous rejette ! L’épreuve recommence…', pass: 'Humain confirmé. La porte s’ouvre. 🔓', gateMsg: 'Réussissez l’épreuve pour continuer', noSel: 'Choisissez au moins une image.' }
+  };
+  var Z3 = {
+    en: { capGo: 'Verify', capPh: 'Type the code', capNew: 'New code', capFail: 'Wrong code, try again.', capPassMsg: 'Human confirmed. Welcome in. ✓' },
+    dr: { capGo: 'تحقق', capPh: 'كتب الكود', capNew: 'كود جديد', capFail: 'الكود غالط، عاود جرب.', capPassMsg: 'تأكد أنك إنسان. مرحبا بيك. ✓' },
+    ar: { capGo: 'تحقق', capPh: 'اكتب الرمز', capNew: 'رمز جديد', capFail: 'الرمز غير صحيح، حاول مرة أخرى.', capPassMsg: 'تم التحقق. مرحبا بك. ✓' },
+    fr: { capGo: 'Vérifier', capPh: 'Saisissez le code', capNew: 'Nouveau code', capFail: 'Code incorrect, réessayez.', capPassMsg: 'Humain confirmé. Bienvenue. ✓' }
+  };
+  Object.keys(Z3).forEach(function (l) { X[l] = Object.assign(X[l] || {}, Z3[l]); });
+
+  var capCode = '', capPending = null, capBusy = false;
+  var capEl = document.getElementById('cap'), capBody = document.getElementById('capBody');
+  var CAP_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  function capRand() {
+    var s = '';
+    for (var i = 0; i < 6; i++) s += CAP_CHARS[Math.floor(Math.random() * CAP_CHARS.length)];
+    return s;
+  }
+  function capClose() { capEl.hidden = true; capPending = null; }
+  function capOpen(pending) {
+    capPending = pending || null;
+    capEl.hidden = false;
+    capEl.classList.remove('shake', 'flash');
+    capDraw();
+  }
+  function drawCode(cv, code) {
+    var c = cv.getContext('2d');
+    var g = c.createLinearGradient(0, 0, 260, 90);
+    g.addColorStop(0, '#2d1b4e'); g.addColorStop(1, '#7b3fbf');
+    c.fillStyle = g; c.fillRect(0, 0, 260, 90);
+    for (var n = 0; n < 5; n++) {
+      c.strokeStyle = 'rgba(255,213,145,' + (0.2 + Math.random() * 0.3) + ')';
+      c.lineWidth = 1 + Math.random() * 2;
+      c.beginPath();
+      c.moveTo(Math.random() * 260, Math.random() * 90);
+      c.bezierCurveTo(Math.random() * 260, Math.random() * 90, Math.random() * 260, Math.random() * 90, Math.random() * 260, Math.random() * 90);
+      c.stroke();
+    }
+    for (var i = 0; i < code.length; i++) {
+      c.save();
+      c.translate(28 + i * 38, 52 + (Math.random() * 10 - 5));
+      c.rotate((Math.random() * 36 - 18) * Math.PI / 180);
+      c.font = 'bold 40px Fraunces, Georgia, serif';
+      c.fillStyle = i % 2 ? '#fff3e6' : '#ffd591';
+      c.shadowColor = '#ff7fa5'; c.shadowBlur = 8;
+      c.fillText(code[i], 0, 0);
+      c.restore();
+    }
+    for (var d = 0; d < 120; d++) {
+      c.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.5) + ')';
+      c.fillRect(Math.random() * 260, Math.random() * 90, 2, 2);
+    }
+  }
+  function capDraw() {
+    capCode = capRand(); capBusy = false;
+    capBody.textContent = '';
+    capBody.appendChild(el('h2', '', T('capH')));
+    capBody.appendChild(el('p', 'cap-p', T('capP')));
+    var cv = document.createElement('canvas');
+    cv.width = 260; cv.height = 90; cv.className = 'cap-canvas';
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Captcha code');
+    drawCode(cv, capCode);
+    capBody.appendChild(cv);
+    var row = el('div', 'cap-row');
+    var inp = el('input', 'cap-input');
+    inp.maxLength = 6; inp.autocomplete = 'off'; inp.placeholder = T('capPh'); inp.setAttribute('aria-label', T('capPh'));
+    var rf = el('button', 'cap-refresh', '↻'); rf.type = 'button'; rf.setAttribute('aria-label', T('capNew'));
+    rf.onclick = capDraw;
+    row.appendChild(inp); row.appendChild(rf);
+    capBody.appendChild(row);
+    var go = el('button', 'btn', T('capGo')); go.type = 'button';
+    go.onclick = function () { capCheck(inp.value); };
+    inp.onkeydown = function (e) { if (e.key === 'Enter') capCheck(inp.value); };
+    capBody.appendChild(go);
+    setTimeout(function () { inp.focus(); }, 50);
+  }
+  function capCheck(v) {
+    if (capBusy) return;
+    v = String(v || '').trim().toUpperCase();
+    if (v === capCode) { capPass(); return; }
+    capBusy = true;
+    capEl.classList.add('shake');
+    toast(T('capFail'));
+    setTimeout(function () { capEl.classList.remove('shake'); capDraw(); }, 900);
+  }
+  function capPass() {
+    capBody.textContent = '';
+    capBody.appendChild(el('h2', '', '✨'));
+    capBody.appendChild(el('p', 'cap-p', T('capPassMsg')));
+    capEl.classList.add('flash');
+    setTimeout(function () {
+      var f = capPending; capClose(); capEl.classList.remove('flash');
+      if (f) f();
+    }, 1200);
+  }
+
+  var Z2 = {
+    en: { introK: 'Entering the gate', introS: 'Pass the trial to enter the otaku world' },
+    dr: { introK: 'كنحلو البوابة', introS: 'عدي التحدي باش تدخل لعالم الأوتاكو' },
+    ar: { introK: 'جار فتح البوابة', introS: 'اجتز الاختبار لتدخل عالم الأوتاكو' },
+    fr: { introK: 'Ouverture de la porte', introS: 'Réussissez l’épreuve pour entrer dans l’univers otaku' }
+  };
+  Object.keys(Z2).forEach(function (l) { X[l] = Object.assign(X[l] || {}, Z2[l]); });
+
+  var introEl = document.getElementById('intro');
+  function revealSite() {
+    capClose();
+    document.body.classList.add('unlocked');
+  }
+  var Z4 = {
+    en: { introSkip: 'Skip' }, dr: { introSkip: 'تخطى' }, ar: { introSkip: 'تخطَّ' }, fr: { introSkip: 'Passer' }
+  };
+  Object.keys(Z4).forEach(function (l) { X[l] = Object.assign(X[l] || {}, Z4[l]); });
+
+  function startIntro() {
+    var bar = document.getElementById('introBar'), start = Date.now(), dur = 3200, done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      introEl.classList.add('gone');
+      setTimeout(function () { introEl.hidden = true; capOpen(revealSite); }, 800);
+    }
+    document.getElementById('introSkip').onclick = finish;
+    (function step() {
+      if (done) return;
+      var p = Math.min(1, (Date.now() - start) / dur);
+      bar.style.width = (p * 100) + '%';
+      if (p < 1) { requestAnimationFrame(step); return; }
+      finish();
+    })();
+  }
+
+  var Z5 = {
+    en: { navGz: 'Girls zone', gzH: 'Girls zone 👑', gzP: 'Heroines from anime and games you will love', gzAnime: 'Anime girls', gzGame: 'Game girls', gtMagic: 'Magical girl', gtSol: 'Slice of life', gtDrama: 'Drama', gtRpg: 'Action RPG', gtAdv: 'Adventure', gtNarr: 'Narrative', gtAct: 'Action', gz1: 'A clumsy girl becomes a warrior fighting for love and justice.', gz2: 'A young witch starts her own delivery service in a new town.', gz3: 'Tohru Honda brings warmth into a household with a painful secret.', gz4: 'Sakura hunts magical cards and learns courage one card at a time.', gz5: 'Aloy explores a future Earth ruled by machines and ancient mysteries.', gz6: 'Lara Croft braves ancient tombs and dangerous expeditions.', gz7: 'Max can rewind time, and every choice changes the story.', gz8: 'Bayonetta fights demons with style, hair-powered magic, and attitude.' },
+    dr: { navGz: 'زون البنات', gzH: 'زون البنات 👑', gzP: 'بطلات من الأنمي والألعاب غتعجبك', gzAnime: 'بنات الأنمي', gzGame: 'بنات الألعاب', gtMagic: 'بنت ساحرة', gtSol: 'حياة يومية', gtDrama: 'دراما', gtRpg: 'أكشن RPG', gtAdv: 'مغامرة', gtNarr: 'حكاية', gtAct: 'أكشن', gz1: 'بنت خرقانة ولات محاربة كتدافع على الحب والعدالة.', gz2: 'ساحرة صغيرة كتبدا خدمة توصيل ديالها فمدينة جديدة.', gz3: 'توهرو هوندا كتجيب الدفا لدار فيها سر مؤلم.', gz4: 'ساكورا كتصيد البطاقات السحرية وكتتعلم الشجاعة بالتدريج.', gz5: 'Aloy كتكتشف الأرض فالمستقبل اللي تحكمها الآلات وأسرار قديمة.', gz6: 'Lara Croft كتتحدى المقابر القديمة والمغامرات الخطيرة.', gz7: 'Max كتقدر ترجع الزمن، وكل اختيار كيبدل القصة.', gz8: 'Bayonetta كتحارب الشياطين بالستايل والسحر ديال شعرها.' },
+    ar: { navGz: 'عالم الفتيات', gzH: 'عالم الفتيات 👑', gzP: 'بطلات من الأنمي والألعاب ستحبهن', gzAnime: 'فتيات الأنمي', gzGame: 'فتيات الألعاب', gtMagic: 'فتاة ساحرة', gtSol: 'حياة يومية', gtDrama: 'دراما', gtRpg: 'أكشن RPG', gtAdv: 'مغامرة', gtNarr: 'سرد قصصي', gtAct: 'أكشن', gz1: 'فتاة خرقاء تصبح محاربة تدافع عن الحب والعدالة.', gz2: 'ساحرة صغيرة تبدأ خدمة توصيل خاصة بها في مدينة جديدة.', gz3: 'تورو هوندا تنشر الدفء في بيت يخفي سرا مؤلما.', gz4: 'ساكورا تطارد البطاقات السحرية وتتعلم الشجاعة بطاقة بعد أخرى.', gz5: 'ألوي تستكشف أرضا مستقبلية تحكمها الآلات وأسرار قديمة.', gz6: 'لارا كرافت تواجه المقابر القديمة والرحلات الخطرة.', gz7: 'ماكس تستطيع إرجاع الزمن، وكل اختيار يغير القصة.', gz8: 'بايونيتا تحارب الشياطين بأسلوب وسحر من شعرها.' },
+    fr: { navGz: 'Zone filles', gzH: 'Zone filles 👑', gzP: 'Héroïnes d’anime et de jeux que vous allez adorer', gzAnime: 'Héroïnes d’anime', gzGame: 'Héroïnes de jeux', gtMagic: 'Magical girl', gtSol: 'Tranche de vie', gtDrama: 'Drame', gtRpg: 'Action RPG', gtAdv: 'Aventure', gtNarr: 'Narratif', gtAct: 'Action', gz1: 'Une fille maladroite devient guerrière pour l’amour et la justice.', gz2: 'Une jeune sorcière lance son propre service de livraison dans une nouvelle ville.', gz3: 'Tohru Honda apporte de la chaleur dans une maison pleine de secrets douloureux.', gz4: 'Sakura chasse des cartes magiques et apprend le courage carte après carte.', gz5: 'Aloy explore une Terre future dominée par des machines et des mystères anciens.', gz6: 'Lara Croft affronte d’anciennes tombes et des expéditions périlleuses.', gz7: 'Max peut remonter le temps, et chaque choix change l’histoire.', gz8: 'Bayonetta combat les démons avec style, magie capillaire et attitude.' }
+  };
+  Object.keys(Z5).forEach(function (l) { X[l] = Object.assign(X[l] || {}, Z5[l]); });
+
+  applyStatic();
+  init();
+  startIntro();
+
+})();
+</script>
+</body>
+</html>
